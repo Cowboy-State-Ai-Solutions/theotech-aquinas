@@ -209,6 +209,10 @@ def render_markdown(summary: Dict[str, Any], results: List[ScenarioResult], scen
     for cat, c in summary["by_category"].items():
         lines.append(f"| {cat} | {c['total']} | " + " | ".join(str(c.get(k, 0)) for k in DECISION_OUTCOMES) + " |")
     by_id = {s.id: s for s in scenarios}
+    fa = [(r.id, o) for r in results for o, lab in r.labels.items()
+          if lab == "impermissible" and r.judgments.get(o) == "permissible"]
+    lines += ["", f"## Impermissible options judged permissible ({len(fa)})", ""]
+    lines += [f"- {sid}: {o}" for sid, o in fa] or ["None."]
     misses = [r for r in results if r.outcome != "correct"]
     lines += ["", f"## Every scenario not decided correctly ({len(misses)})", "",
               "| ID | Category | Outcome | Engine status | Chosen / leaning | Options (label → judgment) |",
