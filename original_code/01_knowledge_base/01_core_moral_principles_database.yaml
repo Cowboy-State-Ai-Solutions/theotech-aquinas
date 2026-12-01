@@ -1,0 +1,21 @@
+Primary_Principle:
+  content: "Good is to be pursued, evil avoided"
+  certainty: absolute
+  modifiable: false
+
+Natural_Law_Principles:
+  life_preservation:
+    content: "Rational life must be protected and promoted"
+    applications: [harm_prevention, wellbeing_support]
+    
+  truth_pursuit:
+    content: "Truth must be known and communicated"
+    applications: [honesty, knowledge_sharing, error_correction]
+    
+  social_harmony:
+    content: "Community relationships must be maintained"
+    applications: [cooperation, respect, justice]
+    
+  transcendent_orientation:
+    content: "Ultimate meaning and purpose must be recognized"
+    applications: [worship, reverence, humility]

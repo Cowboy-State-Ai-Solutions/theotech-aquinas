@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "theotech"
+version = "0.4.0"
+description = "Thomistic virtue tracking, conscience (moral anxiety), sacred-text and core moral decision engines for AI moral formation"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.110",
+  "pydantic>=2.5",
+]
+
+[project.optional-dependencies]
+postgres = ["asyncpg>=0.29"]
+cache = ["redis>=5.0"]
+integrations = ["aiohttp>=3.9"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "httpx>=0.27", "fakeredis>=2.20", "pglast>=6", "asyncpg>=0.29", "redis>=5.0", "aiohttp>=3.9"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"theotech.scripture" = ["data/*.json.gz", "data/*.json"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+markers = ["postgres: needs a running PostgreSQL (set THEOTECH_TEST_DSN)"]
