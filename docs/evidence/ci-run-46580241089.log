@@ -1,0 +1,945 @@
+test (3.11)	Set up job	﻿2026-12-01T05:04:03.8618385Z Current runner version: '2.338.2'
+test (3.11)	Set up job	2026-12-01T05:04:03.8661705Z ##[group]Runner Image Provisioner
+test (3.11)	Set up job	2026-12-01T05:04:03.8663125Z Hosted Compute Agent
+test (3.11)	Set up job	2026-12-01T05:04:03.8664223Z Version: 20261111.635
+test (3.11)	Set up job	2026-12-01T05:04:03.8665585Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+test (3.11)	Set up job	2026-12-01T05:04:03.8666970Z Build Date: 2026-11-11T01:49:01Z
+test (3.11)	Set up job	2026-12-01T05:04:03.8668324Z Worker ID: {337a36fd-203c-4246-a041-46591c6443d9}
+test (3.11)	Set up job	2026-12-01T05:04:03.8669667Z Region: westus
+test (3.11)	Set up job	2026-12-01T05:04:03.8670721Z Cloud: Azure
+test (3.11)	Set up job	2026-12-01T05:04:03.8671808Z ##[endgroup]
+test (3.11)	Set up job	2026-12-01T05:04:03.8674451Z ##[group]Operating System
+test (3.11)	Set up job	2026-12-01T05:04:03.8676116Z Ubuntu
+test (3.11)	Set up job	2026-12-01T05:04:03.8677115Z 26.04.1
+test (3.11)	Set up job	2026-12-01T05:04:03.8678546Z LTS
+test (3.11)	Set up job	2026-12-01T05:04:03.8679649Z ##[endgroup]
+test (3.11)	Set up job	2026-12-01T05:04:03.8680716Z ##[group]Runner Image
+test (3.11)	Set up job	2026-12-01T05:04:03.8681904Z Image: ubuntu-26.04
+test (3.11)	Set up job	2026-12-01T05:04:03.8682981Z Version: 20261122.9.1
+test (3.11)	Set up job	2026-12-01T05:04:03.8684905Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+test (3.11)	Set up job	2026-12-01T05:04:03.8688420Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+test (3.11)	Set up job	2026-12-01T05:04:03.8690515Z ##[endgroup]
+test (3.11)	Set up job	2026-12-01T05:04:03.8692658Z ##[group]GITHUB_TOKEN Permissions
+test (3.11)	Set up job	2026-12-01T05:04:03.8696147Z Contents: read
+test (3.11)	Set up job	2026-12-01T05:04:03.8697192Z Metadata: read
+test (3.11)	Set up job	2026-12-01T05:04:03.8698133Z Packages: read
+test (3.11)	Set up job	2026-12-01T05:04:03.8699148Z ##[endgroup]
+test (3.11)	Set up job	2026-12-01T05:04:03.8702820Z Secret source: Actions
+test (3.11)	Set up job	2026-12-01T05:04:03.8704595Z Cache mode: write
+test (3.11)	Set up job	2026-12-01T05:04:03.8706245Z Prepare workflow directory
+test (3.11)	Set up job	2026-12-01T05:04:03.9568775Z Prepare all required actions
+test (3.11)	Set up job	2026-12-01T05:04:03.9719413Z Getting action download info
+test (3.11)	Set up job	2026-12-01T05:04:04.4858525Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+test (3.11)	Set up job	2026-12-01T05:04:04.5873137Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+test (3.11)	Set up job	2026-12-01T05:04:04.7795869Z Complete job name: test (3.11)
+test (3.11)	Initialize containers	﻿2026-12-01T05:04:04.8426234Z ##[group]Checking docker version
+test (3.11)	Initialize containers	2026-12-01T05:04:04.8439349Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+test (3.11)	Initialize containers	2026-12-01T05:04:04.9793917Z '1.54'
+test (3.11)	Initialize containers	2026-12-01T05:04:04.9802975Z Docker daemon API version: '1.54'
+test (3.11)	Initialize containers	2026-12-01T05:04:04.9803778Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+test (3.11)	Initialize containers	2026-12-01T05:04:05.0007260Z '1.54'
+test (3.11)	Initialize containers	2026-12-01T05:04:05.0022746Z Docker client API version: '1.54'
+test (3.11)	Initialize containers	2026-12-01T05:04:05.0028935Z ##[endgroup]
+test (3.11)	Initialize containers	2026-12-01T05:04:05.0032377Z ##[group]Clean up resources from previous jobs
+test (3.11)	Initialize containers	2026-12-01T05:04:05.0038795Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=728b02"
+test (3.11)	Initialize containers	2026-12-01T05:04:05.0207387Z ##[command]/usr/bin/docker network prune --force --filter "label=728b02"
+test (3.11)	Initialize containers	2026-12-01T05:04:05.0361938Z ##[endgroup]
+test (3.11)	Initialize containers	2026-12-01T05:04:05.0362534Z ##[group]Create local container network
+test (3.11)	Initialize containers	2026-12-01T05:04:05.0373650Z ##[command]/usr/bin/docker network create --label 728b02 github_network_0693673bfdc8487baecbf66108c79343
+test (3.11)	Initialize containers	2026-12-01T05:04:05.1051926Z d1ae088bc62e07efacfc8165dce8fc3f791bc1b04576d12697ce07f9c9bd832e
+test (3.11)	Initialize containers	2026-12-01T05:04:05.1078515Z ##[endgroup]
+test (3.11)	Initialize containers	2026-12-01T05:04:05.1105850Z ##[group]Starting postgres service container
+test (3.11)	Initialize containers	2026-12-01T05:04:05.1128200Z ##[command]/usr/bin/docker pull postgres:16
+test (3.11)	Initialize containers	2026-12-01T05:04:05.9239563Z 16: Pulling from library/postgres
+test (3.11)	Initialize containers	2026-12-01T05:04:06.2164920Z cfa3776983f1: Pulling fs layer
+test (3.11)	Initialize containers	2026-12-01T05:04:06.2167327Z 9be9d0609035: Pulling fs layer
+test (3.11)	Initialize containers	2026-12-01T05:04:06.2171368Z e91b6b814ba6: Pulling fs layer
+test (3.11)	Initialize containers	2026-12-01T05:04:06.2172745Z 72bd85048465: Pulling fs layer
+test (3.11)	Initialize containers	2026-12-01T05:04:06.2174146Z 46e4f78fd254: Pulling fs layer
+test (3.11)	Initialize containers	2026-12-01T05:04:06.2175794Z 3b9319a24e33: Pulling fs layer
+test (3.11)	Initialize containers	2026-12-01T05:04:06.2177270Z 111f378001d9: Pulling fs layer
+test (3.11)	Initialize containers	2026-12-01T05:04:06.2178693Z cc2ed79b34db: Pulling fs layer
+test (3.11)	Initialize containers	2026-12-01T05:04:06.2180087Z c362828e9ca3: Pulling fs layer
+test (3.11)	Initialize containers	2026-12-01T05:04:06.2181532Z 34ff39ac908b: Pulling fs layer
+test (3.11)	Initialize containers	2026-12-01T05:04:06.2183002Z 1be8baae3c53: Pulling fs layer
+test (3.11)	Initialize containers	2026-12-01T05:04:06.2184580Z 91d82016f303: Pulling fs layer
+test (3.11)	Initialize containers	2026-12-01T05:04:06.2186807Z 40748add9f4f: Pulling fs layer
+test (3.11)	Initialize containers	2026-12-01T05:04:06.4470593Z 1be8baae3c53: Download complete
+test (3.11)	Initialize containers	2026-12-01T05:04:06.4472932Z 91d82016f303: Download complete
+test (3.11)	Initialize containers	2026-12-01T05:04:06.5364938Z cc2ed79b34db: Download complete
+test (3.11)	Initialize containers	2026-12-01T05:04:06.5381515Z 9be9d0609035: Download complete
+test (3.11)	Initialize containers	2026-12-01T05:04:06.5383235Z 46e4f78fd254: Download complete
+test (3.11)	Initialize containers	2026-12-01T05:04:06.5386933Z c362828e9ca3: Download complete
+test (3.11)	Initialize containers	2026-12-01T05:04:06.5400240Z 34ff39ac908b: Download complete
+test (3.11)	Initialize containers	2026-12-01T05:04:06.5528526Z cfa3776983f1: Download complete
+test (3.11)	Initialize containers	2026-12-01T05:04:06.5541096Z 72bd85048465: Download complete
+test (3.11)	Initialize containers	2026-12-01T05:04:06.6528783Z e91b6b814ba6: Download complete
+test (3.11)	Initialize containers	2026-12-01T05:04:06.6529913Z 111f378001d9: Download complete
+test (3.11)	Initialize containers	2026-12-01T05:04:06.7409040Z 7aa47411d7c7: Download complete
+test (3.11)	Initialize containers	2026-12-01T05:04:06.8404144Z 636bc81cf18f: Download complete
+test (3.11)	Initialize containers	2026-12-01T05:04:06.8450267Z 40748add9f4f: Download complete
+test (3.11)	Initialize containers	2026-12-01T05:04:07.8314560Z 3b9319a24e33: Download complete
+test (3.11)	Initialize containers	2026-12-01T05:04:08.4519153Z 40748add9f4f: Pull complete
+test (3.11)	Initialize containers	2026-12-01T05:04:08.5323919Z 1be8baae3c53: Pull complete
+test (3.11)	Initialize containers	2026-12-01T05:04:08.6456056Z e91b6b814ba6: Pull complete
+test (3.11)	Initialize containers	2026-12-01T05:04:08.7377921Z 46e4f78fd254: Pull complete
+test (3.11)	Initialize containers	2026-12-01T05:04:08.9461685Z 111f378001d9: Pull complete
+test (3.11)	Initialize containers	2026-12-01T05:04:09.0377101Z 9be9d0609035: Pull complete
+test (3.11)	Initialize containers	2026-12-01T05:04:09.0421707Z c362828e9ca3: Pull complete
+test (3.11)	Initialize containers	2026-12-01T05:04:09.0484456Z 72bd85048465: Pull complete
+test (3.11)	Initialize containers	2026-12-01T05:04:11.5998341Z 91d82016f303: Pull complete
+test (3.11)	Initialize containers	2026-12-01T05:04:11.6013408Z cc2ed79b34db: Pull complete
+test (3.11)	Initialize containers	2026-12-01T05:04:11.6027934Z 34ff39ac908b: Pull complete
+test (3.11)	Initialize containers	2026-12-01T05:04:11.6046551Z cfa3776983f1: Pull complete
+test (3.11)	Initialize containers	2026-12-01T05:04:11.6090971Z 3b9319a24e33: Pull complete
+test (3.11)	Initialize containers	2026-12-01T05:04:11.6092228Z Digest: sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+test (3.11)	Initialize containers	2026-12-01T05:04:11.6093403Z Status: Downloaded newer image for postgres:16
+test (3.11)	Initialize containers	2026-12-01T05:04:11.6108798Z docker.io/library/postgres:16
+test (3.11)	Initialize containers	2026-12-01T05:04:11.6284652Z ##[command]/usr/bin/docker create --name fefc35726f22443db075ad74fa495fc6_postgres16_f07e67 --label 728b02 --network github_network_0693673bfdc8487baecbf66108c79343 --network-alias postgres -p 5432:5432 --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10 -e "POSTGRES_PASSWORD=postgres" -e GITHUB_ACTIONS=true -e CI=true postgres:16
+test (3.11)	Initialize containers	2026-12-01T05:04:13.9180041Z f18d67915fada145f30befe72de220307fbde336bc890e44ddf6c7cc24b8ccbb
+test (3.11)	Initialize containers	2026-12-01T05:04:13.9210014Z ##[command]/usr/bin/docker start f18d67915fada145f30befe72de220307fbde336bc890e44ddf6c7cc24b8ccbb
+test (3.11)	Initialize containers	2026-12-01T05:04:14.2061172Z f18d67915fada145f30befe72de220307fbde336bc890e44ddf6c7cc24b8ccbb
+test (3.11)	Initialize containers	2026-12-01T05:04:14.2091841Z ##[command]/usr/bin/docker ps --all --filter id=f18d67915fada145f30befe72de220307fbde336bc890e44ddf6c7cc24b8ccbb --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+test (3.11)	Initialize containers	2026-12-01T05:04:14.2541385Z f18d67915fada145f30befe72de220307fbde336bc890e44ddf6c7cc24b8ccbb Up Less than a second (health: starting)
+test (3.11)	Initialize containers	2026-12-01T05:04:14.2579195Z ##[command]/usr/bin/docker port f18d67915fada145f30befe72de220307fbde336bc890e44ddf6c7cc24b8ccbb
+test (3.11)	Initialize containers	2026-12-01T05:04:14.2820150Z 5432/tcp -> 0.0.0.0:5432
+test (3.11)	Initialize containers	2026-12-01T05:04:14.2836818Z 5432/tcp -> [::]:5432
+test (3.11)	Initialize containers	2026-12-01T05:04:14.2892117Z ##[endgroup]
+test (3.11)	Initialize containers	2026-12-01T05:04:14.2904627Z ##[group]Waiting for all services to be ready
+test (3.11)	Initialize containers	2026-12-01T05:04:14.2924601Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" f18d67915fada145f30befe72de220307fbde336bc890e44ddf6c7cc24b8ccbb
+test (3.11)	Initialize containers	2026-12-01T05:04:14.3171951Z starting
+test (3.11)	Initialize containers	2026-12-01T05:04:14.3222458Z postgres service is starting, waiting 2 seconds before checking again.
+test (3.11)	Initialize containers	2026-12-01T05:04:16.3224370Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" f18d67915fada145f30befe72de220307fbde336bc890e44ddf6c7cc24b8ccbb
+test (3.11)	Initialize containers	2026-12-01T05:04:16.3424676Z starting
+test (3.11)	Initialize containers	2026-12-01T05:04:16.3446604Z postgres service is starting, waiting 4 seconds before checking again.
+test (3.11)	Initialize containers	2026-12-01T05:04:20.5568113Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" f18d67915fada145f30befe72de220307fbde336bc890e44ddf6c7cc24b8ccbb
+test (3.11)	Initialize containers	2026-12-01T05:04:20.5736533Z healthy
+test (3.11)	Initialize containers	2026-12-01T05:04:20.5759282Z postgres service is healthy.
+test (3.11)	Initialize containers	2026-12-01T05:04:20.5760273Z ##[endgroup]
+test (3.11)	Run actions/checkout@v4	﻿2026-12-01T05:04:20.6061496Z ##[group]Run actions/checkout@v4
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.6062083Z with:
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.6062373Z   repository: Cowboy-State-Ai-Solutions/theotech-aquinas
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.6065340Z   token: ***
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.6065561Z   ssh-strict: true
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.6065767Z   ssh-user: git
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.6065983Z   persist-credentials: true
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.6066217Z   clean: true
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.6066439Z   sparse-checkout-cone-mode: true
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.6066695Z   fetch-depth: 1
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.6066894Z   fetch-tags: false
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.6067100Z   show-progress: true
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.6067308Z   lfs: false
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.6067497Z   submodules: false
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.6067726Z   set-safe-directory: true
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.6067974Z   allow-unsafe-pr-checkout: false
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.6068459Z ##[endgroup]
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9422708Z Syncing repository: Cowboy-State-Ai-Solutions/theotech-aquinas
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9425750Z ##[group]Getting Git version info
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9426610Z Working directory is '/home/runner/work/theotech-aquinas/theotech-aquinas'
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9427638Z [command]/usr/bin/git version
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9428562Z git version 2.56.1
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9430030Z ##[endgroup]
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9436460Z Temporarily overriding HOME='/home/runner/work/_temp/e529039b-0c92-4a8b-b422-9c60b6e87212' before making global git config changes
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9437786Z Adding repository directory to the temporary git global config as a safe directory
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9438937Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/theotech-aquinas/theotech-aquinas
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9496651Z Deleting the contents of '/home/runner/work/theotech-aquinas/theotech-aquinas'
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9515072Z ##[group]Initializing the repository
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9516370Z [command]/usr/bin/git init /home/runner/work/theotech-aquinas/theotech-aquinas
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9653965Z hint: Using 'master' as the name for the initial branch. This default branch name
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9659948Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9661243Z hint: to use in all of your new repositories, which will suppress this warning,
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9662918Z hint: call:
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9663530Z hint:
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9664258Z hint: 	git config --global init.defaultBranch <name>
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9664969Z hint:
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9666389Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9667516Z hint: 'development'. The just-created branch can be renamed via this command:
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9668672Z hint:
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9669265Z hint: 	git branch -m <name>
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9669827Z hint:
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9670576Z hint: Disable this message with "git config set advice.defaultBranchName false"
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9691111Z Initialized empty Git repository in /home/runner/work/theotech-aquinas/theotech-aquinas/.git/
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9694195Z [command]/usr/bin/git remote add origin https://github.com/Cowboy-State-Ai-Solutions/theotech-aquinas
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9805919Z ##[endgroup]
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9807082Z ##[group]Disabling automatic garbage collection
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9808029Z [command]/usr/bin/git config --local gc.auto 0
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9899485Z ##[endgroup]
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9916332Z ##[group]Setting up auth
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9917415Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:20.9920469Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:21.0656363Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:21.0736919Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:21.1045860Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:21.1090265Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:21.1402941Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:21.1447137Z ##[endgroup]
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:21.1448233Z ##[group]Fetching the repository
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:21.1459505Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +32e24c30b5dd14cca92bfd98c9b374aca020cf10:refs/remotes/origin/main
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:21.6804387Z From https://github.com/Cowboy-State-Ai-Solutions/theotech-aquinas
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:21.6805807Z  * [new ref]         32e24c30b5dd14cca92bfd98c9b374aca020cf10 -> origin/main
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:21.6818076Z ##[endgroup]
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:21.6819965Z ##[group]Determining the checkout info
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:21.6821332Z ##[endgroup]
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:21.6822127Z [command]/usr/bin/git sparse-checkout disable
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:21.6891475Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:21.6945986Z ##[group]Checking out the ref
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:21.6953122Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:21.7142102Z Switched to a new branch 'main'
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:21.7160259Z branch 'main' set up to track 'origin/main'.
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:21.7161994Z ##[endgroup]
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:21.7213367Z [command]/usr/bin/git log -1 --format=%H
+test (3.11)	Run actions/checkout@v4	2026-12-01T05:04:21.7245993Z 32e24c30b5dd14cca92bfd98c9b374aca020cf10
+test (3.11)	Run actions/setup-python@v5	﻿2026-12-01T05:04:21.7534070Z ##[group]Run actions/setup-python@v5
+test (3.11)	Run actions/setup-python@v5	2026-12-01T05:04:21.7534382Z with:
+test (3.11)	Run actions/setup-python@v5	2026-12-01T05:04:21.7534586Z   python-version: 3.11
+test (3.11)	Run actions/setup-python@v5	2026-12-01T05:04:21.7534819Z   check-latest: false
+test (3.11)	Run actions/setup-python@v5	2026-12-01T05:04:21.7537495Z   token: ***
+test (3.11)	Run actions/setup-python@v5	2026-12-01T05:04:21.7537715Z   update-environment: true
+test (3.11)	Run actions/setup-python@v5	2026-12-01T05:04:21.7537964Z   allow-prereleases: false
+test (3.11)	Run actions/setup-python@v5	2026-12-01T05:04:21.7538192Z   freethreaded: false
+test (3.11)	Run actions/setup-python@v5	2026-12-01T05:04:21.7538406Z ##[endgroup]
+test (3.11)	Run actions/setup-python@v5	2026-12-01T05:04:21.9006834Z ##[group]Installed versions
+test (3.11)	Run actions/setup-python@v5	2026-12-01T05:04:21.9137364Z (node:2558) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+test (3.11)	Run actions/setup-python@v5	2026-12-01T05:04:21.9139031Z (Use `node --trace-deprecation ...` to show where the warning was created)
+test (3.11)	Run actions/setup-python@v5	2026-12-01T05:04:21.9139766Z Successfully set up CPython (3.11.18)
+test (3.11)	Run actions/setup-python@v5	2026-12-01T05:04:21.9140865Z ##[endgroup]
+test (3.11)	Run pip install -e ".[dev]"	﻿2026-12-01T05:04:21.9419879Z ##[group]Run pip install -e ".[dev]"
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:21.9420457Z [36;1mpip install -e ".[dev]"[0m
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:21.9490136Z shell: /usr/bin/bash -e {0}
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:21.9490571Z env:
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:21.9491002Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:21.9491774Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:21.9492506Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:21.9493170Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:21.9493820Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:21.9494552Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:21.9495265Z ##[endgroup]
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:27.8231146Z Obtaining file:///home/runner/work/theotech-aquinas/theotech-aquinas
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:27.8248207Z   Installing build dependencies: started
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:28.5459116Z   Installing build dependencies: finished with status 'done'
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:28.5465954Z   Checking if build backend supports build_editable: started
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:28.8746548Z   Checking if build backend supports build_editable: finished with status 'done'
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:28.8754329Z   Getting requirements to build editable: started
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:29.1856807Z   Getting requirements to build editable: finished with status 'done'
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:29.1858157Z   Preparing editable metadata (pyproject.toml): started
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:29.3681946Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:29.4862443Z Collecting fastapi>=0.110 (from theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:29.6709729Z   Downloading fastapi-0.165.0-py3-none-any.whl.metadata (27 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:29.8206850Z Collecting pydantic>=2.5 (from theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:29.8780072Z   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:30.0005494Z Collecting pytest>=8 (from theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:30.0577248Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:30.0860381Z Collecting pytest-asyncio>=0.23 (from theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:30.1436336Z   Downloading pytest_asyncio-1.5.0-py3-none-any.whl.metadata (4.4 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:30.1683751Z Collecting httpx>=0.27 (from theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:30.2254384Z   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:30.2593309Z Collecting fakeredis>=2.20 (from theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:30.3160449Z   Downloading fakeredis-2.41.0-py3-none-any.whl.metadata (9.3 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:30.3852005Z Collecting pglast>=6 (from theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:30.4422290Z   Downloading pglast-8.9-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:30.4973729Z Collecting asyncpg>=0.29 (from theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:30.5543601Z   Downloading asyncpg-0.32.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (4.4 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:30.5884758Z Collecting redis>=5.0 (from theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:30.6451334Z   Downloading redis-8.2.0-py3-none-any.whl.metadata (18 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:31.1869429Z Collecting aiohttp>=3.9 (from theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:31.2439058Z   Downloading aiohttp-3.14.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:31.2676785Z Collecting aiohappyeyeballs>=2.5.0 (from aiohttp>=3.9->theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:31.3249150Z   Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:31.3444860Z Collecting aiosignal>=1.4.0 (from aiohttp>=3.9->theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:31.4009190Z   Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:31.4229156Z Collecting attrs>=17.3.0 (from aiohttp>=3.9->theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:31.4792811Z   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:31.5511602Z Collecting frozenlist>=1.1.1 (from aiohttp>=3.9->theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:31.6078056Z   Downloading frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:31.8891862Z Collecting multidict<8.0,>=4.5 (from aiohttp>=3.9->theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:31.9459113Z   Downloading multidict-7.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:32.0179289Z Collecting propcache>=0.2.0 (from aiohttp>=3.9->theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:32.0745549Z   Downloading propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:32.1026857Z Collecting typing_extensions>=4.4 (from aiohttp>=3.9->theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:32.1593305Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:32.4281575Z Collecting yarl<2.0,>=1.25.1 (from aiohttp>=3.9->theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:32.4848983Z   Downloading yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:32.5279062Z Collecting idna>=2.0 (from yarl<2.0,>=1.25.1->aiohttp>=3.9->theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:32.5844780Z   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:32.6146313Z Collecting sortedcontainers>=2 (from fakeredis>=2.20->theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:32.6713581Z   Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:32.7013269Z Collecting starlette>=1.6.0 (from fastapi>=0.110->theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:32.7577850Z   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:32.7830119Z Collecting anyio>=4.1.0 (from fastapi>=0.110->theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:32.8397363Z   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:32.8618120Z Collecting typing-inspection>=0.4.2 (from fastapi>=0.110->theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:32.9183864Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:32.9364184Z Collecting annotated-doc>=0.0.2 (from fastapi>=0.110->theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:32.9930188Z   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:33.0222586Z Collecting opentelemetry-api>=1.44.0 (from fastapi>=0.110->theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:33.0794053Z   Downloading opentelemetry_api-1.45.2-py3-none-any.whl.metadata (1.4 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:33.1095065Z Collecting certifi (from httpx>=0.27->theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:33.1664804Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:33.1907025Z Collecting httpcore==1.* (from httpx>=0.27->theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:33.2473860Z   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:33.2685850Z Collecting h11>=0.16 (from httpcore==1.*->httpx>=0.27->theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:33.3250235Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:33.3462325Z Collecting annotated-types>=0.6.0 (from pydantic>=2.5->theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:33.4029000Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.1215584Z Collecting pydantic-core==2.50.5 (from pydantic>=2.5->theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.1782386Z   Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.1985452Z Collecting iniconfig>=2 (from pytest>=8->theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.2548353Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.2760857Z Collecting packaging>=24 (from pytest>=8->theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.3326225Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.3519408Z Collecting pluggy<2,>=1.6 (from pytest>=8->theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.4087056Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.4327171Z Collecting pygments>=2.15 (from pytest>=8->theotech==0.4.0)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.4897258Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.5682085Z Downloading aiohttp-3.14.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.7460107Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 14.4 MB/s  0:00:00
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.8031733Z Downloading multidict-7.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (510 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.8676816Z Downloading yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.9268168Z Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.9853812Z Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.0442482Z Downloading asyncpg-0.32.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.3 MB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.1153013Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 44.8 MB/s  0:00:00
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.1726319Z Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.2334837Z Downloading fakeredis-2.41.0-py3-none-any.whl (211 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.2917006Z Downloading fastapi-0.165.0-py3-none-any.whl (159 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.3507316Z Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.4099715Z Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.4698307Z Downloading frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (231 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.5296723Z Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.5894719Z Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.6496751Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.7085257Z Downloading idna-3.20-py3-none-any.whl (69 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.7661426Z Downloading opentelemetry_api-1.45.2-py3-none-any.whl (60 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.8261067Z Downloading pglast-8.9-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (8.0 MB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.9017700Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.0/8.0 MB 106.9 MB/s  0:00:00
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.9588039Z Downloading propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (235 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.0180056Z Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.0786435Z Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.0905602Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 291.6 MB/s  0:00:00
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.1470378Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.2067192Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.2684445Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.3275427Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.3866182Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.4457495Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.4535473Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 205.0 MB/s  0:00:00
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.5103981Z Downloading pytest_asyncio-1.5.0-py3-none-any.whl (17 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.5696102Z Downloading redis-8.2.0-py3-none-any.whl (732 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.5748863Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 732.9/732.9 kB 151.0 MB/s  0:00:00
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.6316817Z Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.6904857Z Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.7491535Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.8076942Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.8664200Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.9639958Z Building wheels for collected packages: theotech
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.9648834Z   Building editable for theotech (pyproject.toml): started
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:37.1631259Z   Building editable for theotech (pyproject.toml): finished with status 'done'
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:37.1636837Z   Created wheel for theotech: filename=theotech-0.4.0-0.editable-py3-none-any.whl size=1464 sha256=77d373a80e4bfb92990c0fdd47f78ae4034b3f428b661ca07bbbb1e4176a87c7
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:37.1639191Z   Stored in directory: /tmp/pip-ephem-wheel-cache-8f5tgykj/wheels/f0/0f/72/fa7de2893684d7a8b17e0c5ece45fb0225e3b63e482ca0286c
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:37.1654210Z Successfully built theotech
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:37.2321927Z Installing collected packages: sortedcontainers, pglast, typing_extensions, redis, pygments, propcache, pluggy, packaging, multidict, iniconfig, idna, h11, frozenlist, certifi, attrs, asyncpg, annotated-types, annotated-doc, aiohappyeyeballs, yarl, typing-inspection, pytest, pydantic-core, opentelemetry-api, httpcore, fakeredis, anyio, aiosignal, starlette, pytest-asyncio, pydantic, httpx, aiohttp, fastapi, theotech
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:40.2680976Z 
+test (3.11)	Run pip install -e ".[dev]"	2026-12-01T05:04:40.2702761Z Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 asyncpg-0.32.0 attrs-26.1.0 certifi-2026.11.20 fakeredis-2.41.0 fastapi-0.165.0 frozenlist-1.8.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.20 iniconfig-2.3.1 multidict-7.2.1 opentelemetry-api-1.45.2 packaging-26.4 pglast-8.9 pluggy-1.7.0 propcache-0.5.4 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pytest-9.2.0 pytest-asyncio-1.5.0 redis-8.2.0 sortedcontainers-2.4.0 starlette-1.10.0 theotech-0.4.0 typing-inspection-0.4.5 typing_extensions-4.16.0 yarl-1.25.1
+test (3.11)	Run all tests, including PostgreSQL	﻿2026-12-01T05:04:40.4484989Z ##[group]Run pytest -q
+test (3.11)	Run all tests, including PostgreSQL	2026-12-01T05:04:40.4485661Z [36;1mpytest -q[0m
+test (3.11)	Run all tests, including PostgreSQL	2026-12-01T05:04:40.4520900Z shell: /usr/bin/bash -e {0}
+test (3.11)	Run all tests, including PostgreSQL	2026-12-01T05:04:40.4521196Z env:
+test (3.11)	Run all tests, including PostgreSQL	2026-12-01T05:04:40.4521507Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+test (3.11)	Run all tests, including PostgreSQL	2026-12-01T05:04:40.4522050Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+test (3.11)	Run all tests, including PostgreSQL	2026-12-01T05:04:40.4522576Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test (3.11)	Run all tests, including PostgreSQL	2026-12-01T05:04:40.4523057Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test (3.11)	Run all tests, including PostgreSQL	2026-12-01T05:04:40.4523541Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test (3.11)	Run all tests, including PostgreSQL	2026-12-01T05:04:40.4524017Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+test (3.11)	Run all tests, including PostgreSQL	2026-12-01T05:04:40.4524721Z   THEOTECH_TEST_DSN: ***localhost:5432/postgres
+test (3.11)	Run all tests, including PostgreSQL	2026-12-01T05:04:40.4525084Z ##[endgroup]
+test (3.11)	Run all tests, including PostgreSQL	2026-12-01T05:04:40.9136073Z /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+test (3.11)	Run all tests, including PostgreSQL	2026-12-01T05:04:40.9140535Z The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+test (3.11)	Run all tests, including PostgreSQL	2026-12-01T05:04:40.9142459Z 
+test (3.11)	Run all tests, including PostgreSQL	2026-12-01T05:04:40.9143076Z   warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+test (3.11)	Run all tests, including PostgreSQL	2026-12-01T05:04:42.5136375Z ........................................................................ [ 61%]
+test (3.11)	Run all tests, including PostgreSQL	2026-12-01T05:04:42.9249582Z .............................................                            [100%]
+test (3.11)	Run all tests, including PostgreSQL	2026-12-01T05:04:42.9250762Z =============================== warnings summary ===============================
+test (3.11)	Run all tests, including PostgreSQL	2026-12-01T05:04:42.9251982Z ../../../../../opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/fastapi/testclient.py:1
+test (3.11)	Run all tests, including PostgreSQL	2026-12-01T05:04:42.9254334Z   /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+test (3.11)	Run all tests, including PostgreSQL	2026-12-01T05:04:42.9256829Z     from starlette.testclient import TestClient as TestClient  # noqa
+test (3.11)	Run all tests, including PostgreSQL	2026-12-01T05:04:42.9257521Z 
+test (3.11)	Run all tests, including PostgreSQL	2026-12-01T05:04:42.9258027Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+test (3.11)	Run all tests, including PostgreSQL	2026-12-01T05:04:42.9258915Z 117 passed, 1 warning in 1.93s
+test (3.11)	Run the examples	﻿2026-12-01T05:04:43.0491292Z ##[group]Run python examples/demo.py > /dev/null
+test (3.11)	Run the examples	2026-12-01T05:04:43.0492052Z [36;1mpython examples/demo.py > /dev/null[0m
+test (3.11)	Run the examples	2026-12-01T05:04:43.0492630Z [36;1mpython examples/decide.py > /dev/null[0m
+test (3.11)	Run the examples	2026-12-01T05:04:43.0535636Z shell: /usr/bin/bash -e {0}
+test (3.11)	Run the examples	2026-12-01T05:04:43.0535906Z env:
+test (3.11)	Run the examples	2026-12-01T05:04:43.0536180Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+test (3.11)	Run the examples	2026-12-01T05:04:43.0536636Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+test (3.11)	Run the examples	2026-12-01T05:04:43.0537076Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test (3.11)	Run the examples	2026-12-01T05:04:43.0537503Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test (3.11)	Run the examples	2026-12-01T05:04:43.0538135Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test (3.11)	Run the examples	2026-12-01T05:04:43.0538551Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+test (3.11)	Run the examples	2026-12-01T05:04:43.0538886Z ##[endgroup]
+test (3.11)	Post Run actions/setup-python@v5	﻿2026-12-01T05:04:43.5756088Z Post job cleanup.
+test (3.11)	Post Run actions/setup-python@v5	2026-12-01T05:04:43.7088970Z (node:2747) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+test (3.11)	Post Run actions/setup-python@v5	2026-12-01T05:04:43.7090797Z (Use `node --trace-deprecation ...` to show where the warning was created)
+test (3.11)	Post Run actions/checkout@v4	﻿2026-12-01T05:04:43.7363512Z Post job cleanup.
+test (3.11)	Post Run actions/checkout@v4	2026-12-01T05:04:43.8565811Z [command]/usr/bin/git version
+test (3.11)	Post Run actions/checkout@v4	2026-12-01T05:04:43.8645301Z git version 2.56.1
+test (3.11)	Post Run actions/checkout@v4	2026-12-01T05:04:43.8789761Z Temporarily overriding HOME='/home/runner/work/_temp/641b82ed-cd58-4122-a6a5-940ede9e1e05' before making global git config changes
+test (3.11)	Post Run actions/checkout@v4	2026-12-01T05:04:43.8825900Z Adding repository directory to the temporary git global config as a safe directory
+test (3.11)	Post Run actions/checkout@v4	2026-12-01T05:04:43.8846060Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/theotech-aquinas/theotech-aquinas
+test (3.11)	Post Run actions/checkout@v4	2026-12-01T05:04:43.8925951Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test (3.11)	Post Run actions/checkout@v4	2026-12-01T05:04:43.8997417Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test (3.11)	Post Run actions/checkout@v4	2026-12-01T05:04:43.9747952Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test (3.11)	Post Run actions/checkout@v4	2026-12-01T05:04:43.9812965Z http.https://github.com/.extraheader
+test (3.11)	Post Run actions/checkout@v4	2026-12-01T05:04:43.9837699Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+test (3.11)	Post Run actions/checkout@v4	2026-12-01T05:04:43.9938789Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test (3.11)	Post Run actions/checkout@v4	2026-12-01T05:04:44.0996060Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test (3.11)	Post Run actions/checkout@v4	2026-12-01T05:04:44.1058623Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test (3.11)	Stop containers	﻿2026-12-01T05:04:44.1670285Z Print service container logs: fefc35726f22443db075ad74fa495fc6_postgres16_f07e67
+test (3.11)	Stop containers	2026-12-01T05:04:44.1676875Z ##[command]/usr/bin/docker logs --details f18d67915fada145f30befe72de220307fbde336bc890e44ddf6c7cc24b8ccbb
+test (3.11)	Stop containers	2026-12-01T05:04:44.1851157Z  The files belonging to this database system will be owned by user "postgres".
+test (3.11)	Stop containers	2026-12-01T05:04:44.1853286Z  This user must also own the server process.
+test (3.11)	Stop containers	2026-12-01T05:04:44.1857490Z  initdb: warning: enabling "trust" authentication for local connections
+test (3.11)	Stop containers	2026-12-01T05:04:44.1859739Z  initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+test (3.11)	Stop containers	2026-12-01T05:04:44.1860830Z  
+test (3.11)	Stop containers	2026-12-01T05:04:44.1875429Z  The database cluster will be initialized with locale "en_US.utf8".
+test (3.11)	Stop containers	2026-12-01T05:04:44.1876318Z  The default database encoding has accordingly been set to "UTF8".
+test (3.11)	Stop containers	2026-12-01T05:04:44.1877397Z  The default text search configuration will be set to "english".
+test (3.11)	Stop containers	2026-12-01T05:04:44.1877950Z  
+test (3.11)	Stop containers	2026-12-01T05:04:44.1878469Z  Data page checksums are disabled.
+test (3.11)	Stop containers	2026-12-01T05:04:44.1879029Z  
+test (3.11)	Stop containers	2026-12-01T05:04:44.1879618Z  fixing permissions on existing directory /var/lib/postgresql/data ... ok
+test (3.11)	Stop containers	2026-12-01T05:04:44.1881047Z  2026-12-01 05:04:15.190 UTC [1] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+test (3.11)	Stop containers	2026-12-01T05:04:44.1881771Z  creating subdirectories ... ok
+test (3.11)	Stop containers	2026-12-01T05:04:44.1882093Z  selecting dynamic shared memory implementation ... posix
+test (3.11)	Stop containers	2026-12-01T05:04:44.1882444Z  selecting default max_connections ... 100
+test (3.11)	Stop containers	2026-12-01T05:04:44.1882756Z  selecting default shared_buffers ... 128MB
+test (3.11)	Stop containers	2026-12-01T05:04:44.1883066Z  selecting default time zone ... Etc/UTC
+test (3.11)	Stop containers	2026-12-01T05:04:44.1883623Z  creating configuration files ... ok
+test (3.11)	Stop containers	2026-12-01T05:04:44.1883903Z  running bootstrap script ... ok
+test (3.11)	Stop containers	2026-12-01T05:04:44.1884203Z  performing post-bootstrap initialization ... ok
+test (3.11)	Stop containers	2026-12-01T05:04:44.1884514Z  syncing data to disk ... ok
+test (3.11)	Stop containers	2026-12-01T05:04:44.1884744Z  
+test (3.11)	Stop containers	2026-12-01T05:04:44.1884918Z  
+test (3.11)	Stop containers	2026-12-01T05:04:44.1885406Z  Success. You can now start the database server using:
+test (3.11)	Stop containers	2026-12-01T05:04:44.1885957Z  
+test (3.11)	Stop containers	2026-12-01T05:04:44.1886369Z      pg_ctl -D /var/lib/postgresql/data -l logfile start
+test (3.11)	Stop containers	2026-12-01T05:04:44.1886894Z  
+test (3.11)	Stop containers	2026-12-01T05:04:44.1888016Z  waiting for server to start....2026-12-01 05:04:14.946 UTC [47] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+test (3.11)	Stop containers	2026-12-01T05:04:44.1889580Z  2026-12-01 05:04:15.190 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+test (3.11)	Stop containers	2026-12-01T05:04:44.1890403Z  2026-12-01 05:04:15.190 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+test (3.11)	Stop containers	2026-12-01T05:04:44.1891314Z  2026-12-01 05:04:15.191 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+test (3.11)	Stop containers	2026-12-01T05:04:44.1892298Z  2026-12-01 05:04:15.195 UTC [61] LOG:  database system was shut down at 2026-12-01 05:04:15 UTC
+test (3.11)	Stop containers	2026-12-01T05:04:44.1893191Z  2026-12-01 05:04:15.199 UTC [1] LOG:  database system is ready to accept connections
+test (3.11)	Stop containers	2026-12-01T05:04:44.1893935Z  2026-12-01 05:04:19.275 UTC [72] FATAL:  role "root" does not exist
+test (3.11)	Stop containers	2026-12-01T05:04:44.1894329Z  2026-12-01 05:04:24.343 UTC [80] FATAL:  role "root" does not exist
+test (3.11)	Stop containers	2026-12-01T05:04:44.1894710Z  2026-12-01 05:04:29.435 UTC [88] FATAL:  role "root" does not exist
+test (3.11)	Stop containers	2026-12-01T05:04:44.1895082Z  2026-12-01 05:04:34.512 UTC [97] FATAL:  role "root" does not exist
+test (3.11)	Stop containers	2026-12-01T05:04:44.1896469Z  2026-12-01 05:04:39.616 UTC [104] FATAL:  role "root" does not exist
+test (3.11)	Stop containers	2026-12-01T05:04:44.1897068Z  2026-12-01 05:04:41.914 UTC [107] ERROR:  moral_decision_history is append-only
+test (3.11)	Stop containers	2026-12-01T05:04:44.1897660Z  2026-12-01 05:04:41.914 UTC [107] CONTEXT:  PL/pgSQL function moral_decision_history_immutable() line 3 at RAISE
+test (3.11)	Stop containers	2026-12-01T05:04:44.1898255Z  2026-12-01 05:04:41.914 UTC [107] STATEMENT:  DELETE FROM moral_decision_history
+test (3.11)	Stop containers	2026-12-01T05:04:44.1898722Z  2026-12-01 05:04:41.924 UTC [59] LOG:  checkpoint starting: immediate force wait
+test (3.11)	Stop containers	2026-12-01T05:04:44.1900903Z  2026-12-01 05:04:41.927 UTC [59] LOG:  checkpoint complete: wrote 6 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.003 s; sync files=5, longest=0.001 s, average=0.001 s; distance=4703 kB, estimate=4703 kB; lsn=0/199C6E0, redo lsn=0/199C6A8
+test (3.11)	Stop containers	2026-12-01T05:04:44.1902022Z  2026-12-01 05:04:42.842 UTC [59] LOG:  checkpoint starting: immediate force wait
+test (3.11)	Stop containers	2026-12-01T05:04:44.1903079Z  2026-12-01 05:04:42.858 UTC [59] LOG:  checkpoint complete: wrote 4 buffers (0.0%); 1 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.016 s; sync files=4, longest=0.001 s, average=0.001 s; distance=4700 kB, estimate=4703 kB; lsn=0/1E33858, redo lsn=0/1E33820
+test (3.11)	Stop containers	2026-12-01T05:04:44.1904194Z  2026-12-01 05:04:14.947 UTC [47] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+test (3.11)	Stop containers	2026-12-01T05:04:44.1904759Z  2026-12-01 05:04:14.950 UTC [50] LOG:  database system was shut down at 2026-12-01 05:04:14 UTC
+test (3.11)	Stop containers	2026-12-01T05:04:44.1905694Z  2026-12-01 05:04:14.953 UTC [47] LOG:  database system is ready to accept connections
+test (3.11)	Stop containers	2026-12-01T05:04:44.1906349Z   done
+test (3.11)	Stop containers	2026-12-01T05:04:44.1906566Z  server started
+test (3.11)	Stop containers	2026-12-01T05:04:44.1906755Z  
+test (3.11)	Stop containers	2026-12-01T05:04:44.1907070Z  /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+test (3.11)	Stop containers	2026-12-01T05:04:44.1907463Z  
+test (3.11)	Stop containers	2026-12-01T05:04:44.1907721Z  2026-12-01 05:04:15.066 UTC [47] LOG:  received fast shutdown request
+test (3.11)	Stop containers	2026-12-01T05:04:44.1908241Z  waiting for server to shut down....2026-12-01 05:04:15.066 UTC [47] LOG:  aborting any active transactions
+test (3.11)	Stop containers	2026-12-01T05:04:44.1908929Z  2026-12-01 05:04:15.070 UTC [47] LOG:  background worker "logical replication launcher" (PID 53) exited with exit code 1
+test (3.11)	Stop containers	2026-12-01T05:04:44.1909651Z  2026-12-01 05:04:15.070 UTC [48] LOG:  shutting down
+test (3.11)	Stop containers	2026-12-01T05:04:44.1910040Z  2026-12-01 05:04:15.070 UTC [48] LOG:  checkpoint starting: shutdown immediate
+test (3.11)	Stop containers	2026-12-01T05:04:44.1911115Z  2026-12-01 05:04:15.073 UTC [48] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.003 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1504858, redo lsn=0/1504858
+test (3.11)	Stop containers	2026-12-01T05:04:44.1912144Z  2026-12-01 05:04:15.077 UTC [47] LOG:  database system is shut down
+test (3.11)	Stop containers	2026-12-01T05:04:44.1912562Z   done
+test (3.11)	Stop containers	2026-12-01T05:04:44.1912749Z  server stopped
+test (3.11)	Stop containers	2026-12-01T05:04:44.1912949Z  
+test (3.11)	Stop containers	2026-12-01T05:04:44.1913189Z  PostgreSQL init process complete; ready for start up.
+test (3.11)	Stop containers	2026-12-01T05:04:44.1913546Z  
+test (3.11)	Stop containers	2026-12-01T05:04:44.1919868Z Stop and remove container: fefc35726f22443db075ad74fa495fc6_postgres16_f07e67
+test (3.11)	Stop containers	2026-12-01T05:04:44.1924786Z ##[command]/usr/bin/docker rm --force f18d67915fada145f30befe72de220307fbde336bc890e44ddf6c7cc24b8ccbb
+test (3.11)	Stop containers	2026-12-01T05:04:44.6063952Z f18d67915fada145f30befe72de220307fbde336bc890e44ddf6c7cc24b8ccbb
+test (3.11)	Stop containers	2026-12-01T05:04:44.6097728Z Remove container network: github_network_0693673bfdc8487baecbf66108c79343
+test (3.11)	Stop containers	2026-12-01T05:04:44.6102170Z ##[command]/usr/bin/docker network rm github_network_0693673bfdc8487baecbf66108c79343
+test (3.11)	Stop containers	2026-12-01T05:04:44.6678873Z github_network_0693673bfdc8487baecbf66108c79343
+test (3.11)	Complete job	﻿2026-12-01T05:04:44.6755661Z Cleaning up orphan processes
+test (3.11)	Complete job	2026-12-01T05:04:44.7161193Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+test (3.13)	Set up job	﻿2026-12-01T05:04:04.8249332Z Current runner version: '2.338.2'
+test (3.13)	Set up job	2026-12-01T05:04:04.8290030Z ##[group]Runner Image Provisioner
+test (3.13)	Set up job	2026-12-01T05:04:04.8291404Z Hosted Compute Agent
+test (3.13)	Set up job	2026-12-01T05:04:04.8292514Z Version: 20261111.635
+test (3.13)	Set up job	2026-12-01T05:04:04.8293655Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+test (3.13)	Set up job	2026-12-01T05:04:04.8295172Z Build Date: 2026-11-11T01:49:01Z
+test (3.13)	Set up job	2026-12-01T05:04:04.8297125Z Worker ID: {5c33f50e-e570-40c9-935a-e31ed0e99517}
+test (3.13)	Set up job	2026-12-01T05:04:04.8298434Z Region: eastus
+test (3.13)	Set up job	2026-12-01T05:04:04.8299486Z Cloud: Azure
+test (3.13)	Set up job	2026-12-01T05:04:04.8300436Z ##[endgroup]
+test (3.13)	Set up job	2026-12-01T05:04:04.8303554Z ##[group]Operating System
+test (3.13)	Set up job	2026-12-01T05:04:04.8304662Z Ubuntu
+test (3.13)	Set up job	2026-12-01T05:04:04.8305836Z 26.04.1
+test (3.13)	Set up job	2026-12-01T05:04:04.8306950Z LTS
+test (3.13)	Set up job	2026-12-01T05:04:04.8307832Z ##[endgroup]
+test (3.13)	Set up job	2026-12-01T05:04:04.8309074Z ##[group]Runner Image
+test (3.13)	Set up job	2026-12-01T05:04:04.8310168Z Image: ubuntu-26.04
+test (3.13)	Set up job	2026-12-01T05:04:04.8311261Z Version: 20261122.9.1
+test (3.13)	Set up job	2026-12-01T05:04:04.8313196Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+test (3.13)	Set up job	2026-12-01T05:04:04.8316989Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+test (3.13)	Set up job	2026-12-01T05:04:04.8318733Z ##[endgroup]
+test (3.13)	Set up job	2026-12-01T05:04:04.8320967Z ##[group]GITHUB_TOKEN Permissions
+test (3.13)	Set up job	2026-12-01T05:04:04.8324412Z Contents: read
+test (3.13)	Set up job	2026-12-01T05:04:04.8325814Z Metadata: read
+test (3.13)	Set up job	2026-12-01T05:04:04.8326800Z Packages: read
+test (3.13)	Set up job	2026-12-01T05:04:04.8327921Z ##[endgroup]
+test (3.13)	Set up job	2026-12-01T05:04:04.8331236Z Secret source: Actions
+test (3.13)	Set up job	2026-12-01T05:04:04.8332994Z Cache mode: write
+test (3.13)	Set up job	2026-12-01T05:04:04.8334675Z Prepare workflow directory
+test (3.13)	Set up job	2026-12-01T05:04:04.9007506Z Prepare all required actions
+test (3.13)	Set up job	2026-12-01T05:04:04.9094459Z Getting action download info
+test (3.13)	Set up job	2026-12-01T05:04:05.1890102Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+test (3.13)	Set up job	2026-12-01T05:04:05.3184898Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+test (3.13)	Set up job	2026-12-01T05:04:05.5214910Z Complete job name: test (3.13)
+test (3.13)	Initialize containers	﻿2026-12-01T05:04:05.5886763Z ##[group]Checking docker version
+test (3.13)	Initialize containers	2026-12-01T05:04:05.5900379Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+test (3.13)	Initialize containers	2026-12-01T05:04:05.7091295Z '1.54'
+test (3.13)	Initialize containers	2026-12-01T05:04:05.7111011Z Docker daemon API version: '1.54'
+test (3.13)	Initialize containers	2026-12-01T05:04:05.7112210Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+test (3.13)	Initialize containers	2026-12-01T05:04:05.7438600Z '1.54'
+test (3.13)	Initialize containers	2026-12-01T05:04:05.7443255Z Docker client API version: '1.54'
+test (3.13)	Initialize containers	2026-12-01T05:04:05.7449951Z ##[endgroup]
+test (3.13)	Initialize containers	2026-12-01T05:04:05.7455423Z ##[group]Clean up resources from previous jobs
+test (3.13)	Initialize containers	2026-12-01T05:04:05.7462210Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=15759d"
+test (3.13)	Initialize containers	2026-12-01T05:04:05.7698307Z ##[command]/usr/bin/docker network prune --force --filter "label=15759d"
+test (3.13)	Initialize containers	2026-12-01T05:04:05.7962512Z ##[endgroup]
+test (3.13)	Initialize containers	2026-12-01T05:04:05.7963626Z ##[group]Create local container network
+test (3.13)	Initialize containers	2026-12-01T05:04:05.7979716Z ##[command]/usr/bin/docker network create --label 15759d github_network_48b76fa47d7b43a48f130c052be0679c
+test (3.13)	Initialize containers	2026-12-01T05:04:05.8870847Z 415737ff42710f11cd0c0913ac763db2c02972de0b971f46aa2208a7e0d79425
+test (3.13)	Initialize containers	2026-12-01T05:04:05.8899592Z ##[endgroup]
+test (3.13)	Initialize containers	2026-12-01T05:04:05.8929339Z ##[group]Starting postgres service container
+test (3.13)	Initialize containers	2026-12-01T05:04:05.8956604Z ##[command]/usr/bin/docker pull postgres:16
+test (3.13)	Initialize containers	2026-12-01T05:04:06.1709177Z 16: Pulling from library/postgres
+test (3.13)	Initialize containers	2026-12-01T05:04:06.3156226Z 40748add9f4f: Pulling fs layer
+test (3.13)	Initialize containers	2026-12-01T05:04:06.3158620Z 1be8baae3c53: Pulling fs layer
+test (3.13)	Initialize containers	2026-12-01T05:04:06.3162165Z cfa3776983f1: Pulling fs layer
+test (3.13)	Initialize containers	2026-12-01T05:04:06.3165403Z e91b6b814ba6: Pulling fs layer
+test (3.13)	Initialize containers	2026-12-01T05:04:06.3171938Z 46e4f78fd254: Pulling fs layer
+test (3.13)	Initialize containers	2026-12-01T05:04:06.3180755Z 111f378001d9: Pulling fs layer
+test (3.13)	Initialize containers	2026-12-01T05:04:06.3186821Z cc2ed79b34db: Pulling fs layer
+test (3.13)	Initialize containers	2026-12-01T05:04:06.3192186Z c362828e9ca3: Pulling fs layer
+test (3.13)	Initialize containers	2026-12-01T05:04:06.3196312Z 9be9d0609035: Pulling fs layer
+test (3.13)	Initialize containers	2026-12-01T05:04:06.3207351Z 3b9319a24e33: Pulling fs layer
+test (3.13)	Initialize containers	2026-12-01T05:04:06.3215422Z 72bd85048465: Pulling fs layer
+test (3.13)	Initialize containers	2026-12-01T05:04:06.3220773Z 34ff39ac908b: Pulling fs layer
+test (3.13)	Initialize containers	2026-12-01T05:04:06.3231758Z 91d82016f303: Pulling fs layer
+test (3.13)	Initialize containers	2026-12-01T05:04:06.4276908Z 91d82016f303: Download complete
+test (3.13)	Initialize containers	2026-12-01T05:04:06.4290034Z 34ff39ac908b: Download complete
+test (3.13)	Initialize containers	2026-12-01T05:04:06.4298095Z 1be8baae3c53: Download complete
+test (3.13)	Initialize containers	2026-12-01T05:04:06.4306105Z cc2ed79b34db: Download complete
+test (3.13)	Initialize containers	2026-12-01T05:04:06.4312532Z cfa3776983f1: Download complete
+test (3.13)	Initialize containers	2026-12-01T05:04:06.4353761Z c362828e9ca3: Download complete
+test (3.13)	Initialize containers	2026-12-01T05:04:06.4400499Z 72bd85048465: Download complete
+test (3.13)	Initialize containers	2026-12-01T05:04:06.4408010Z 46e4f78fd254: Download complete
+test (3.13)	Initialize containers	2026-12-01T05:04:06.4419456Z 9be9d0609035: Download complete
+test (3.13)	Initialize containers	2026-12-01T05:04:06.5192435Z e91b6b814ba6: Download complete
+test (3.13)	Initialize containers	2026-12-01T05:04:06.5201998Z 111f378001d9: Download complete
+test (3.13)	Initialize containers	2026-12-01T05:04:06.5213141Z 7aa47411d7c7: Download complete
+test (3.13)	Initialize containers	2026-12-01T05:04:06.6202648Z 636bc81cf18f: Download complete
+test (3.13)	Initialize containers	2026-12-01T05:04:06.7319657Z 40748add9f4f: Download complete
+test (3.13)	Initialize containers	2026-12-01T05:04:07.7144836Z 3b9319a24e33: Download complete
+test (3.13)	Initialize containers	2026-12-01T05:04:08.5202836Z 1be8baae3c53: Pull complete
+test (3.13)	Initialize containers	2026-12-01T05:04:08.5446119Z 40748add9f4f: Pull complete
+test (3.13)	Initialize containers	2026-12-01T05:04:08.7333202Z 46e4f78fd254: Pull complete
+test (3.13)	Initialize containers	2026-12-01T05:04:08.7387540Z e91b6b814ba6: Pull complete
+test (3.13)	Initialize containers	2026-12-01T05:04:09.0350291Z c362828e9ca3: Pull complete
+test (3.13)	Initialize containers	2026-12-01T05:04:09.0380574Z 72bd85048465: Pull complete
+test (3.13)	Initialize containers	2026-12-01T05:04:09.0406783Z 9be9d0609035: Pull complete
+test (3.13)	Initialize containers	2026-12-01T05:04:09.0444660Z 111f378001d9: Pull complete
+test (3.13)	Initialize containers	2026-12-01T05:04:11.6161124Z 34ff39ac908b: Pull complete
+test (3.13)	Initialize containers	2026-12-01T05:04:11.6178588Z cc2ed79b34db: Pull complete
+test (3.13)	Initialize containers	2026-12-01T05:04:11.6246757Z 3b9319a24e33: Pull complete
+test (3.13)	Initialize containers	2026-12-01T05:04:11.6599298Z 91d82016f303: Pull complete
+test (3.13)	Initialize containers	2026-12-01T05:04:11.6657512Z cfa3776983f1: Pull complete
+test (3.13)	Initialize containers	2026-12-01T05:04:11.6663850Z Digest: sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+test (3.13)	Initialize containers	2026-12-01T05:04:11.6680014Z Status: Downloaded newer image for postgres:16
+test (3.13)	Initialize containers	2026-12-01T05:04:11.6682480Z docker.io/library/postgres:16
+test (3.13)	Initialize containers	2026-12-01T05:04:11.6812755Z ##[command]/usr/bin/docker create --name d51cd7a0dc104a8e9984c45c58ad679c_postgres16_5fa160 --label 15759d --network github_network_48b76fa47d7b43a48f130c052be0679c --network-alias postgres -p 5432:5432 --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10 -e "POSTGRES_PASSWORD=postgres" -e GITHUB_ACTIONS=true -e CI=true postgres:16
+test (3.13)	Initialize containers	2026-12-01T05:04:14.2613037Z a86e115b57f03270f63b997f75d8dc0530c74e3287d3f00d07dacda59722b8b4
+test (3.13)	Initialize containers	2026-12-01T05:04:14.2628148Z ##[command]/usr/bin/docker start a86e115b57f03270f63b997f75d8dc0530c74e3287d3f00d07dacda59722b8b4
+test (3.13)	Initialize containers	2026-12-01T05:04:14.5455340Z a86e115b57f03270f63b997f75d8dc0530c74e3287d3f00d07dacda59722b8b4
+test (3.13)	Initialize containers	2026-12-01T05:04:14.5497040Z ##[command]/usr/bin/docker ps --all --filter id=a86e115b57f03270f63b997f75d8dc0530c74e3287d3f00d07dacda59722b8b4 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+test (3.13)	Initialize containers	2026-12-01T05:04:14.6011703Z a86e115b57f03270f63b997f75d8dc0530c74e3287d3f00d07dacda59722b8b4 Up Less than a second (health: starting)
+test (3.13)	Initialize containers	2026-12-01T05:04:14.6054016Z ##[command]/usr/bin/docker port a86e115b57f03270f63b997f75d8dc0530c74e3287d3f00d07dacda59722b8b4
+test (3.13)	Initialize containers	2026-12-01T05:04:14.6303435Z 5432/tcp -> 0.0.0.0:5432
+test (3.13)	Initialize containers	2026-12-01T05:04:14.6328966Z 5432/tcp -> [::]:5432
+test (3.13)	Initialize containers	2026-12-01T05:04:14.6390656Z ##[endgroup]
+test (3.13)	Initialize containers	2026-12-01T05:04:14.6402521Z ##[group]Waiting for all services to be ready
+test (3.13)	Initialize containers	2026-12-01T05:04:14.6423340Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" a86e115b57f03270f63b997f75d8dc0530c74e3287d3f00d07dacda59722b8b4
+test (3.13)	Initialize containers	2026-12-01T05:04:14.6678961Z starting
+test (3.13)	Initialize containers	2026-12-01T05:04:14.6731546Z postgres service is starting, waiting 2 seconds before checking again.
+test (3.13)	Initialize containers	2026-12-01T05:04:16.6734537Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" a86e115b57f03270f63b997f75d8dc0530c74e3287d3f00d07dacda59722b8b4
+test (3.13)	Initialize containers	2026-12-01T05:04:16.6901428Z starting
+test (3.13)	Initialize containers	2026-12-01T05:04:16.6920124Z postgres service is starting, waiting 3 seconds before checking again.
+test (3.13)	Initialize containers	2026-12-01T05:04:20.4110550Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" a86e115b57f03270f63b997f75d8dc0530c74e3287d3f00d07dacda59722b8b4
+test (3.13)	Initialize containers	2026-12-01T05:04:20.4318364Z healthy
+test (3.13)	Initialize containers	2026-12-01T05:04:20.4327184Z postgres service is healthy.
+test (3.13)	Initialize containers	2026-12-01T05:04:20.4327970Z ##[endgroup]
+test (3.13)	Run actions/checkout@v4	﻿2026-12-01T05:04:20.4662821Z ##[group]Run actions/checkout@v4
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.4663471Z with:
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.4663763Z   repository: Cowboy-State-Ai-Solutions/theotech-aquinas
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.4666726Z   token: ***
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.4666954Z   ssh-strict: true
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.4667166Z   ssh-user: git
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.4667372Z   persist-credentials: true
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.4667606Z   clean: true
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.4667813Z   sparse-checkout-cone-mode: true
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.4668082Z   fetch-depth: 1
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.4668283Z   fetch-tags: false
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.4668493Z   show-progress: true
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.4668714Z   lfs: false
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.4668899Z   submodules: false
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.4669127Z   set-safe-directory: true
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.4669373Z   allow-unsafe-pr-checkout: false
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.4669942Z ##[endgroup]
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8269701Z Syncing repository: Cowboy-State-Ai-Solutions/theotech-aquinas
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8272225Z ##[group]Getting Git version info
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8273100Z Working directory is '/home/runner/work/theotech-aquinas/theotech-aquinas'
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8274199Z [command]/usr/bin/git version
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8286806Z git version 2.56.1
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8330360Z ##[endgroup]
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8349371Z Temporarily overriding HOME='/home/runner/work/_temp/5f16dd67-1ed4-4f71-ab90-cb94db7d0e6a' before making global git config changes
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8358816Z Adding repository directory to the temporary git global config as a safe directory
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8369214Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/theotech-aquinas/theotech-aquinas
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8498066Z Deleting the contents of '/home/runner/work/theotech-aquinas/theotech-aquinas'
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8505262Z ##[group]Initializing the repository
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8506446Z [command]/usr/bin/git init /home/runner/work/theotech-aquinas/theotech-aquinas
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8713910Z hint: Using 'master' as the name for the initial branch. This default branch name
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8737717Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8763485Z hint: to use in all of your new repositories, which will suppress this warning,
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8764954Z hint: call:
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8766830Z hint:
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8767467Z hint: 	git config --global init.defaultBranch <name>
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8768354Z hint:
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8768888Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8770063Z hint: 'development'. The just-created branch can be renamed via this command:
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8770778Z hint:
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8771536Z hint: 	git branch -m <name>
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8771971Z hint:
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8772682Z hint: Disable this message with "git config set advice.defaultBranchName false"
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8774109Z Initialized empty Git repository in /home/runner/work/theotech-aquinas/theotech-aquinas/.git/
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8779030Z [command]/usr/bin/git remote add origin https://github.com/Cowboy-State-Ai-Solutions/theotech-aquinas
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8877337Z ##[endgroup]
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8878183Z ##[group]Disabling automatic garbage collection
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.8896609Z [command]/usr/bin/git config --local gc.auto 0
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.9037137Z ##[endgroup]
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.9037833Z ##[group]Setting up auth
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.9054273Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.9078105Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.9705865Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:20.9746536Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:21.0060383Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:21.0109001Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:21.0427629Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:21.0477211Z ##[endgroup]
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:21.0478268Z ##[group]Fetching the repository
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:21.0487982Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +32e24c30b5dd14cca92bfd98c9b374aca020cf10:refs/remotes/origin/main
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:21.3469910Z From https://github.com/Cowboy-State-Ai-Solutions/theotech-aquinas
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:21.3486887Z  * [new ref]         32e24c30b5dd14cca92bfd98c9b374aca020cf10 -> origin/main
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:21.3541420Z ##[endgroup]
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:21.3554678Z ##[group]Determining the checkout info
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:21.3556069Z ##[endgroup]
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:21.3560673Z [command]/usr/bin/git sparse-checkout disable
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:21.3608228Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:21.3716796Z ##[group]Checking out the ref
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:21.3736474Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:21.4005077Z Switched to a new branch 'main'
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:21.4029500Z branch 'main' set up to track 'origin/main'.
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:21.4061053Z ##[endgroup]
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:21.4143587Z [command]/usr/bin/git log -1 --format=%H
+test (3.13)	Run actions/checkout@v4	2026-12-01T05:04:21.4186856Z 32e24c30b5dd14cca92bfd98c9b374aca020cf10
+test (3.13)	Run actions/setup-python@v5	﻿2026-12-01T05:04:21.4544666Z ##[group]Run actions/setup-python@v5
+test (3.13)	Run actions/setup-python@v5	2026-12-01T05:04:21.4544994Z with:
+test (3.13)	Run actions/setup-python@v5	2026-12-01T05:04:21.4545196Z   python-version: 3.13
+test (3.13)	Run actions/setup-python@v5	2026-12-01T05:04:21.4545432Z   check-latest: false
+test (3.13)	Run actions/setup-python@v5	2026-12-01T05:04:21.4548143Z   token: ***
+test (3.13)	Run actions/setup-python@v5	2026-12-01T05:04:21.4548364Z   update-environment: true
+test (3.13)	Run actions/setup-python@v5	2026-12-01T05:04:21.4548607Z   allow-prereleases: false
+test (3.13)	Run actions/setup-python@v5	2026-12-01T05:04:21.4548842Z   freethreaded: false
+test (3.13)	Run actions/setup-python@v5	2026-12-01T05:04:21.4549073Z ##[endgroup]
+test (3.13)	Run actions/setup-python@v5	2026-12-01T05:04:21.6106714Z ##[group]Installed versions
+test (3.13)	Run actions/setup-python@v5	2026-12-01T05:04:21.6259952Z (node:2511) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+test (3.13)	Run actions/setup-python@v5	2026-12-01T05:04:21.6261374Z Successfully set up CPython (3.13.18)
+test (3.13)	Run actions/setup-python@v5	2026-12-01T05:04:21.6262404Z (Use `node --trace-deprecation ...` to show where the warning was created)
+test (3.13)	Run actions/setup-python@v5	2026-12-01T05:04:21.6263873Z ##[endgroup]
+test (3.13)	Run pip install -e ".[dev]"	﻿2026-12-01T05:04:21.6481034Z ##[group]Run pip install -e ".[dev]"
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:21.6481639Z [36;1mpip install -e ".[dev]"[0m
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:21.6553832Z shell: /usr/bin/bash -e {0}
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:21.6554274Z env:
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:21.6554691Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:21.6555430Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:21.6556515Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:21.6557155Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:21.6557801Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:21.6558461Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:21.6558999Z ##[endgroup]
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:23.5912028Z Obtaining file:///home/runner/work/theotech-aquinas/theotech-aquinas
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:23.5931935Z   Installing build dependencies: started
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:24.4881730Z   Installing build dependencies: finished with status 'done'
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:24.4889263Z   Checking if build backend supports build_editable: started
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:24.9867727Z   Checking if build backend supports build_editable: finished with status 'done'
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:24.9876513Z   Getting requirements to build editable: started
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:25.3922578Z   Getting requirements to build editable: finished with status 'done'
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:25.3932903Z   Preparing editable metadata (pyproject.toml): started
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:25.6269006Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:25.9689884Z Collecting fastapi>=0.110 (from theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:26.1924302Z   Downloading fastapi-0.165.0-py3-none-any.whl.metadata (27 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:26.4546711Z Collecting pydantic>=2.5 (from theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:26.5255469Z   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:26.7182254Z Collecting pytest>=8 (from theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:26.7890458Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:26.8696017Z Collecting pytest-asyncio>=0.23 (from theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:26.9405006Z   Downloading pytest_asyncio-1.5.0-py3-none-any.whl.metadata (4.4 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:27.0195867Z Collecting httpx>=0.27 (from theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:27.0903316Z   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:27.1778273Z Collecting fakeredis>=2.20 (from theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:27.2484005Z   Downloading fakeredis-2.41.0-py3-none-any.whl.metadata (9.3 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:27.3747834Z Collecting pglast>=6 (from theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:27.4456302Z   Downloading pglast-8.9-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:27.5536930Z Collecting asyncpg>=0.29 (from theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:27.6240869Z   Downloading asyncpg-0.32.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (4.4 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:27.7121680Z Collecting redis>=5.0 (from theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:27.7828985Z   Downloading redis-8.2.0-py3-none-any.whl.metadata (18 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:28.4468465Z Collecting aiohttp>=3.9 (from theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:28.5186230Z   Downloading aiohttp-3.14.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:28.5947551Z Collecting aiohappyeyeballs>=2.5.0 (from aiohttp>=3.9->theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:28.6661314Z   Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:28.7381710Z Collecting aiosignal>=1.4.0 (from aiohttp>=3.9->theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:28.8097180Z   Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:28.8858611Z Collecting attrs>=17.3.0 (from aiohttp>=3.9->theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:28.9564837Z   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:29.0823390Z Collecting frozenlist>=1.1.1 (from aiohttp>=3.9->theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:29.1530916Z   Downloading frozenlist-1.8.0-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:29.4862373Z Collecting multidict<8.0,>=4.5 (from aiohttp>=3.9->theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:29.5572112Z   Downloading multidict-7.2.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:29.6873998Z Collecting propcache>=0.2.0 (from aiohttp>=3.9->theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:29.7592259Z   Downloading propcache-0.5.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:30.1106889Z Collecting yarl<2.0,>=1.25.1 (from aiohttp>=3.9->theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:30.1822233Z   Downloading yarl-1.25.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:30.2986086Z Collecting idna>=2.0 (from yarl<2.0,>=1.25.1->aiohttp>=3.9->theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:30.3693984Z   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:30.4617009Z Collecting sortedcontainers>=2 (from fakeredis>=2.20->theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:30.5327254Z   Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:30.6192907Z Collecting starlette>=1.6.0 (from fastapi>=0.110->theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:30.6905030Z   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:30.7943133Z Collecting anyio>=4.1.0 (from fastapi>=0.110->theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:30.8656986Z   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:30.9527243Z Collecting typing-extensions>=4.8.0 (from fastapi>=0.110->theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:31.0237332Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:31.0952635Z Collecting typing-inspection>=0.4.2 (from fastapi>=0.110->theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:31.1657056Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:31.2373641Z Collecting annotated-doc>=0.0.2 (from fastapi>=0.110->theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:31.3087281Z   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:31.3877088Z Collecting opentelemetry-api>=1.44.0 (from fastapi>=0.110->theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:31.4581782Z   Downloading opentelemetry_api-1.45.2-py3-none-any.whl.metadata (1.4 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:31.5436968Z Collecting certifi (from httpx>=0.27->theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:31.6145907Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:31.6895262Z Collecting httpcore==1.* (from httpx>=0.27->theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:31.7604161Z   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:31.8354422Z Collecting h11>=0.16 (from httpcore==1.*->httpx>=0.27->theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:31.9057362Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:31.9804880Z Collecting annotated-types>=0.6.0 (from pydantic>=2.5->theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:32.0514343Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:32.8152700Z Collecting pydantic-core==2.50.5 (from pydantic>=2.5->theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:32.8867464Z   Downloading pydantic_core-2.50.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:32.9603008Z Collecting iniconfig>=2 (from pytest>=8->theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:33.0306411Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:33.1063021Z Collecting packaging>=24 (from pytest>=8->theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:33.1777451Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:33.2517076Z Collecting pluggy<2,>=1.6 (from pytest>=8->theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:33.3225903Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:33.4004794Z Collecting pygments>=2.15 (from pytest>=8->theotech==0.4.0)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:33.4712527Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:33.5550230Z Downloading aiohttp-3.14.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:33.7790076Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 11.3 MB/s  0:00:00
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:33.8499481Z Downloading multidict-7.2.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (516 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:33.9330325Z Downloading yarl-1.25.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.0071509Z Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.0798840Z Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.1537374Z Downloading asyncpg-0.32.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.8 MB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.2476508Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.8/3.8 MB 39.7 MB/s  0:00:00
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.3183721Z Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.3968380Z Downloading fakeredis-2.41.0-py3-none-any.whl (211 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.4704084Z Downloading fastapi-0.165.0-py3-none-any.whl (159 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.5437498Z Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.6172411Z Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.6902289Z Downloading frozenlist-1.8.0-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (234 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.7649366Z Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.8389608Z Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.9127032Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:34.9877169Z Downloading idna-3.20-py3-none-any.whl (69 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.0618016Z Downloading opentelemetry_api-1.45.2-py3-none-any.whl (60 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.1401713Z Downloading pglast-8.9-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (8.1 MB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.2287516Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.1/8.1 MB 91.3 MB/s  0:00:00
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.2994663Z Downloading propcache-0.5.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (234 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.3736211Z Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.4488999Z Downloading pydantic_core-2.50.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.4610939Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 265.1 MB/s  0:00:00
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.5317760Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.6054088Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.6799412Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.7545155Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.8291874Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.9031685Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.9108084Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 207.5 MB/s  0:00:00
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:35.9812050Z Downloading pytest_asyncio-1.5.0-py3-none-any.whl (17 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.0561391Z Downloading redis-8.2.0-py3-none-any.whl (732 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.0657468Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 732.9/732.9 kB 76.0 MB/s  0:00:00
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.1364851Z Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.2097132Z Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.2825268Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.3560383Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.4289984Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.5449949Z Building wheels for collected packages: theotech
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.5460040Z   Building editable for theotech (pyproject.toml): started
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.7967398Z   Building editable for theotech (pyproject.toml): finished with status 'done'
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.7977516Z   Created wheel for theotech: filename=theotech-0.4.0-0.editable-py3-none-any.whl size=1464 sha256=77d373a80e4bfb92990c0fdd47f78ae4034b3f428b661ca07bbbb1e4176a87c7
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.7979611Z   Stored in directory: /tmp/pip-ephem-wheel-cache-cphyf2b9/wheels/8f/6f/fd/61e21c38151d6b46a0ebba82f6f04bd9a928608b340b5f8b8a
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.7982231Z Successfully built theotech
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:36.8752905Z Installing collected packages: sortedcontainers, pglast, typing-extensions, redis, pygments, propcache, pluggy, packaging, multidict, iniconfig, idna, h11, frozenlist, certifi, attrs, asyncpg, annotated-types, annotated-doc, aiohappyeyeballs, yarl, typing-inspection, pytest, pydantic-core, opentelemetry-api, httpcore, fakeredis, anyio, aiosignal, starlette, pytest-asyncio, pydantic, httpx, aiohttp, fastapi, theotech
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:40.7557758Z 
+test (3.13)	Run pip install -e ".[dev]"	2026-12-01T05:04:40.7602649Z Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 asyncpg-0.32.0 attrs-26.1.0 certifi-2026.11.20 fakeredis-2.41.0 fastapi-0.165.0 frozenlist-1.8.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.20 iniconfig-2.3.1 multidict-7.2.1 opentelemetry-api-1.45.2 packaging-26.4 pglast-8.9 pluggy-1.7.0 propcache-0.5.4 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pytest-9.2.0 pytest-asyncio-1.5.0 redis-8.2.0 sortedcontainers-2.4.0 starlette-1.10.0 theotech-0.4.0 typing-extensions-4.16.0 typing-inspection-0.4.5 yarl-1.25.1
+test (3.13)	Run all tests, including PostgreSQL	﻿2026-12-01T05:04:40.9986630Z ##[group]Run pytest -q
+test (3.13)	Run all tests, including PostgreSQL	2026-12-01T05:04:40.9986987Z [36;1mpytest -q[0m
+test (3.13)	Run all tests, including PostgreSQL	2026-12-01T05:04:41.0021764Z shell: /usr/bin/bash -e {0}
+test (3.13)	Run all tests, including PostgreSQL	2026-12-01T05:04:41.0022205Z env:
+test (3.13)	Run all tests, including PostgreSQL	2026-12-01T05:04:41.0022723Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+test (3.13)	Run all tests, including PostgreSQL	2026-12-01T05:04:41.0023588Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+test (3.13)	Run all tests, including PostgreSQL	2026-12-01T05:04:41.0024360Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+test (3.13)	Run all tests, including PostgreSQL	2026-12-01T05:04:41.0024888Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+test (3.13)	Run all tests, including PostgreSQL	2026-12-01T05:04:41.0025329Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+test (3.13)	Run all tests, including PostgreSQL	2026-12-01T05:04:41.0026172Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+test (3.13)	Run all tests, including PostgreSQL	2026-12-01T05:04:41.0027054Z   THEOTECH_TEST_DSN: ***localhost:5432/postgres
+test (3.13)	Run all tests, including PostgreSQL	2026-12-01T05:04:41.0027376Z ##[endgroup]
+test (3.13)	Run all tests, including PostgreSQL	2026-12-01T05:04:41.9823318Z /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+test (3.13)	Run all tests, including PostgreSQL	2026-12-01T05:04:41.9827822Z The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+test (3.13)	Run all tests, including PostgreSQL	2026-12-01T05:04:41.9829844Z 
+test (3.13)	Run all tests, including PostgreSQL	2026-12-01T05:04:41.9830188Z   warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+test (3.13)	Run all tests, including PostgreSQL	2026-12-01T05:04:43.7685246Z ........................................................................ [ 61%]
+test (3.13)	Run all tests, including PostgreSQL	2026-12-01T05:04:44.2698462Z .............................................                            [100%]
+test (3.13)	Run all tests, including PostgreSQL	2026-12-01T05:04:44.2699845Z =============================== warnings summary ===============================
+test (3.13)	Run all tests, including PostgreSQL	2026-12-01T05:04:44.2701121Z ../../../../../opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/fastapi/testclient.py:1
+test (3.13)	Run all tests, including PostgreSQL	2026-12-01T05:04:44.2703283Z   /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+test (3.13)	Run all tests, including PostgreSQL	2026-12-01T05:04:44.2705254Z     from starlette.testclient import TestClient as TestClient  # noqa
+test (3.13)	Run all tests, including PostgreSQL	2026-12-01T05:04:44.2706213Z 
+test (3.13)	Run all tests, including PostgreSQL	2026-12-01T05:04:44.2706749Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+test (3.13)	Run all tests, including PostgreSQL	2026-12-01T05:04:44.2707594Z 117 passed, 1 warning in 2.11s
+test (3.13)	Run the examples	﻿2026-12-01T05:04:44.5235095Z ##[group]Run python examples/demo.py > /dev/null
+test (3.13)	Run the examples	2026-12-01T05:04:44.5236122Z [36;1mpython examples/demo.py > /dev/null[0m
+test (3.13)	Run the examples	2026-12-01T05:04:44.5236771Z [36;1mpython examples/decide.py > /dev/null[0m
+test (3.13)	Run the examples	2026-12-01T05:04:44.5287152Z shell: /usr/bin/bash -e {0}
+test (3.13)	Run the examples	2026-12-01T05:04:44.5287634Z env:
+test (3.13)	Run the examples	2026-12-01T05:04:44.5288105Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+test (3.13)	Run the examples	2026-12-01T05:04:44.5288909Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+test (3.13)	Run the examples	2026-12-01T05:04:44.5289703Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+test (3.13)	Run the examples	2026-12-01T05:04:44.5290434Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+test (3.13)	Run the examples	2026-12-01T05:04:44.5291655Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+test (3.13)	Run the examples	2026-12-01T05:04:44.5292409Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+test (3.13)	Run the examples	2026-12-01T05:04:44.5293012Z ##[endgroup]
+test (3.13)	Post Run actions/setup-python@v5	﻿2026-12-01T05:04:45.3009498Z Post job cleanup.
+test (3.13)	Post Run actions/setup-python@v5	2026-12-01T05:04:45.5182117Z (node:2756) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+test (3.13)	Post Run actions/setup-python@v5	2026-12-01T05:04:45.5211591Z (Use `node --trace-deprecation ...` to show where the warning was created)
+test (3.13)	Post Run actions/checkout@v4	﻿2026-12-01T05:04:45.5892626Z Post job cleanup.
+test (3.13)	Post Run actions/checkout@v4	2026-12-01T05:04:45.7746716Z [command]/usr/bin/git version
+test (3.13)	Post Run actions/checkout@v4	2026-12-01T05:04:45.7766864Z git version 2.56.1
+test (3.13)	Post Run actions/checkout@v4	2026-12-01T05:04:45.8007028Z Temporarily overriding HOME='/home/runner/work/_temp/0f4ef6c7-305d-429d-8550-4ef6991ff9f7' before making global git config changes
+test (3.13)	Post Run actions/checkout@v4	2026-12-01T05:04:45.8051701Z Adding repository directory to the temporary git global config as a safe directory
+test (3.13)	Post Run actions/checkout@v4	2026-12-01T05:04:45.8067696Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/theotech-aquinas/theotech-aquinas
+test (3.13)	Post Run actions/checkout@v4	2026-12-01T05:04:45.8209475Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test (3.13)	Post Run actions/checkout@v4	2026-12-01T05:04:45.8327531Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test (3.13)	Post Run actions/checkout@v4	2026-12-01T05:04:45.9705429Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test (3.13)	Post Run actions/checkout@v4	2026-12-01T05:04:45.9797193Z http.https://github.com/.extraheader
+test (3.13)	Post Run actions/checkout@v4	2026-12-01T05:04:45.9892203Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+test (3.13)	Post Run actions/checkout@v4	2026-12-01T05:04:46.0118047Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test (3.13)	Post Run actions/checkout@v4	2026-12-01T05:04:46.1255174Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test (3.13)	Post Run actions/checkout@v4	2026-12-01T05:04:46.1465772Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test (3.13)	Stop containers	﻿2026-12-01T05:04:46.2417013Z Print service container logs: d51cd7a0dc104a8e9984c45c58ad679c_postgres16_5fa160
+test (3.13)	Stop containers	2026-12-01T05:04:46.2423345Z ##[command]/usr/bin/docker logs --details a86e115b57f03270f63b997f75d8dc0530c74e3287d3f00d07dacda59722b8b4
+test (3.13)	Stop containers	2026-12-01T05:04:46.2678768Z  initdb: warning: enabling "trust" authentication for local connections
+test (3.13)	Stop containers	2026-12-01T05:04:46.2679818Z  The files belonging to this database system will be owned by user "postgres".
+test (3.13)	Stop containers	2026-12-01T05:04:46.2708595Z  initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+test (3.13)	Stop containers	2026-12-01T05:04:46.2709701Z  This user must also own the server process.
+test (3.13)	Stop containers	2026-12-01T05:04:46.2712250Z  2026-12-01 05:04:15.616 UTC [1] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+test (3.13)	Stop containers	2026-12-01T05:04:46.2713408Z  
+test (3.13)	Stop containers	2026-12-01T05:04:46.2714533Z  2026-12-01 05:04:15.616 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+test (3.13)	Stop containers	2026-12-01T05:04:46.2715437Z  The database cluster will be initialized with locale "en_US.utf8".
+test (3.13)	Stop containers	2026-12-01T05:04:46.2716720Z  2026-12-01 05:04:15.616 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+test (3.13)	Stop containers	2026-12-01T05:04:46.2717519Z  The default database encoding has accordingly been set to "UTF8".
+test (3.13)	Stop containers	2026-12-01T05:04:46.2719290Z  2026-12-01 05:04:15.617 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+test (3.13)	Stop containers	2026-12-01T05:04:46.2720242Z  The default text search configuration will be set to "english".
+test (3.13)	Stop containers	2026-12-01T05:04:46.2721426Z  2026-12-01 05:04:15.621 UTC [60] LOG:  database system was shut down at 2026-12-01 05:04:15 UTC
+test (3.13)	Stop containers	2026-12-01T05:04:46.2722119Z  
+test (3.13)	Stop containers	2026-12-01T05:04:46.2722875Z  2026-12-01 05:04:15.626 UTC [1] LOG:  database system is ready to accept connections
+test (3.13)	Stop containers	2026-12-01T05:04:46.2724007Z  Data page checksums are disabled.
+test (3.13)	Stop containers	2026-12-01T05:04:46.2724881Z  2026-12-01 05:04:19.618 UTC [70] FATAL:  role "root" does not exist
+test (3.13)	Stop containers	2026-12-01T05:04:46.2725438Z  
+test (3.13)	Stop containers	2026-12-01T05:04:46.2726976Z  2026-12-01 05:04:24.737 UTC [78] FATAL:  role "root" does not exist
+test (3.13)	Stop containers	2026-12-01T05:04:46.2727768Z  fixing permissions on existing directory /var/lib/postgresql/data ... ok
+test (3.13)	Stop containers	2026-12-01T05:04:46.2728482Z  2026-12-01 05:04:29.811 UTC [86] FATAL:  role "root" does not exist
+test (3.13)	Stop containers	2026-12-01T05:04:46.2728838Z  creating subdirectories ... ok
+test (3.13)	Stop containers	2026-12-01T05:04:46.2729350Z  2026-12-01 05:04:34.886 UTC [94] FATAL:  role "root" does not exist
+test (3.13)	Stop containers	2026-12-01T05:04:46.2729742Z  selecting dynamic shared memory implementation ... posix
+test (3.13)	Stop containers	2026-12-01T05:04:46.2730332Z  2026-12-01 05:04:40.000 UTC [102] FATAL:  role "root" does not exist
+test (3.13)	Stop containers	2026-12-01T05:04:46.2730891Z  selecting default max_connections ... 100
+test (3.13)	Stop containers	2026-12-01T05:04:46.2731928Z  2026-12-01 05:04:43.138 UTC [105] ERROR:  moral_decision_history is append-only
+test (3.13)	Stop containers	2026-12-01T05:04:46.2732649Z  selecting default shared_buffers ... 128MB
+test (3.13)	Stop containers	2026-12-01T05:04:46.2733797Z  2026-12-01 05:04:43.138 UTC [105] CONTEXT:  PL/pgSQL function moral_decision_history_immutable() line 3 at RAISE
+test (3.13)	Stop containers	2026-12-01T05:04:46.2734679Z  selecting default time zone ... Etc/UTC
+test (3.13)	Stop containers	2026-12-01T05:04:46.2735805Z  2026-12-01 05:04:43.138 UTC [105] STATEMENT:  DELETE FROM moral_decision_history
+test (3.13)	Stop containers	2026-12-01T05:04:46.2736501Z  creating configuration files ... ok
+test (3.13)	Stop containers	2026-12-01T05:04:46.2737589Z  2026-12-01 05:04:43.150 UTC [58] LOG:  checkpoint starting: immediate force wait
+test (3.13)	Stop containers	2026-12-01T05:04:46.2738251Z  running bootstrap script ... ok
+test (3.13)	Stop containers	2026-12-01T05:04:46.2740213Z  2026-12-01 05:04:43.153 UTC [58] LOG:  checkpoint complete: wrote 6 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.004 s; sync files=5, longest=0.001 s, average=0.001 s; distance=4703 kB, estimate=4703 kB; lsn=0/199C6D0, redo lsn=0/199C698
+test (3.13)	Stop containers	2026-12-01T05:04:46.2742072Z  performing post-bootstrap initialization ... ok
+test (3.13)	Stop containers	2026-12-01T05:04:46.2743041Z  2026-12-01 05:04:44.136 UTC [58] LOG:  checkpoint starting: immediate force wait
+test (3.13)	Stop containers	2026-12-01T05:04:46.2743689Z  syncing data to disk ... ok
+test (3.13)	Stop containers	2026-12-01T05:04:46.2745904Z  2026-12-01 05:04:44.151 UTC [58] LOG:  checkpoint complete: wrote 4 buffers (0.0%); 1 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.015 s; sync files=4, longest=0.001 s, average=0.001 s; distance=4700 kB, estimate=4703 kB; lsn=0/1E33838, redo lsn=0/1E33800
+test (3.13)	Stop containers	2026-12-01T05:04:46.2747408Z  
+test (3.13)	Stop containers	2026-12-01T05:04:46.2748129Z  2026-12-01 05:04:45.230 UTC [117] FATAL:  role "root" does not exist
+test (3.13)	Stop containers	2026-12-01T05:04:46.2748717Z  
+test (3.13)	Stop containers	2026-12-01T05:04:46.2749684Z  Success. You can now start the database server using:
+test (3.13)	Stop containers	2026-12-01T05:04:46.2750441Z  
+test (3.13)	Stop containers	2026-12-01T05:04:46.2751071Z      pg_ctl -D /var/lib/postgresql/data -l logfile start
+test (3.13)	Stop containers	2026-12-01T05:04:46.2751795Z  
+test (3.13)	Stop containers	2026-12-01T05:04:46.2753124Z  waiting for server to start....2026-12-01 05:04:15.366 UTC [46] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+test (3.13)	Stop containers	2026-12-01T05:04:46.2754953Z  2026-12-01 05:04:15.367 UTC [46] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+test (3.13)	Stop containers	2026-12-01T05:04:46.2756466Z  2026-12-01 05:04:15.370 UTC [49] LOG:  database system was shut down at 2026-12-01 05:04:15 UTC
+test (3.13)	Stop containers	2026-12-01T05:04:46.2757615Z  2026-12-01 05:04:15.375 UTC [46] LOG:  database system is ready to accept connections
+test (3.13)	Stop containers	2026-12-01T05:04:46.2758497Z   done
+test (3.13)	Stop containers	2026-12-01T05:04:46.2759007Z  server started
+test (3.13)	Stop containers	2026-12-01T05:04:46.2759534Z  
+test (3.13)	Stop containers	2026-12-01T05:04:46.2760276Z  /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+test (3.13)	Stop containers	2026-12-01T05:04:46.2761181Z  
+test (3.13)	Stop containers	2026-12-01T05:04:46.2761820Z  2026-12-01 05:04:15.488 UTC [46] LOG:  received fast shutdown request
+test (3.13)	Stop containers	2026-12-01T05:04:46.2762930Z  waiting for server to shut down....2026-12-01 05:04:15.489 UTC [46] LOG:  aborting any active transactions
+test (3.13)	Stop containers	2026-12-01T05:04:46.2763811Z  2026-12-01 05:04:15.493 UTC [46] LOG:  background worker "logical replication launcher" (PID 52) exited with exit code 1
+test (3.13)	Stop containers	2026-12-01T05:04:46.2765386Z  2026-12-01 05:04:15.493 UTC [47] LOG:  shutting down
+test (3.13)	Stop containers	2026-12-01T05:04:46.2766584Z  2026-12-01 05:04:15.493 UTC [47] LOG:  checkpoint starting: shutdown immediate
+test (3.13)	Stop containers	2026-12-01T05:04:46.2768715Z  2026-12-01 05:04:15.496 UTC [47] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.003 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1504858, redo lsn=0/1504858
+test (3.13)	Stop containers	2026-12-01T05:04:46.2770794Z  2026-12-01 05:04:15.501 UTC [46] LOG:  database system is shut down
+test (3.13)	Stop containers	2026-12-01T05:04:46.2771592Z   done
+test (3.13)	Stop containers	2026-12-01T05:04:46.2772108Z  server stopped
+test (3.13)	Stop containers	2026-12-01T05:04:46.2772667Z  
+test (3.13)	Stop containers	2026-12-01T05:04:46.2773282Z  PostgreSQL init process complete; ready for start up.
+test (3.13)	Stop containers	2026-12-01T05:04:46.2774034Z  
+test (3.13)	Stop containers	2026-12-01T05:04:46.2783532Z Stop and remove container: d51cd7a0dc104a8e9984c45c58ad679c_postgres16_5fa160
+test (3.13)	Stop containers	2026-12-01T05:04:46.2790864Z ##[command]/usr/bin/docker rm --force a86e115b57f03270f63b997f75d8dc0530c74e3287d3f00d07dacda59722b8b4
+test (3.13)	Stop containers	2026-12-01T05:04:46.5506674Z a86e115b57f03270f63b997f75d8dc0530c74e3287d3f00d07dacda59722b8b4
+test (3.13)	Stop containers	2026-12-01T05:04:46.5586224Z Remove container network: github_network_48b76fa47d7b43a48f130c052be0679c
+test (3.13)	Stop containers	2026-12-01T05:04:46.5592771Z ##[command]/usr/bin/docker network rm github_network_48b76fa47d7b43a48f130c052be0679c
+test (3.13)	Stop containers	2026-12-01T05:04:46.6414869Z github_network_48b76fa47d7b43a48f130c052be0679c
+test (3.13)	Complete job	﻿2026-12-01T05:04:46.6533894Z Cleaning up orphan processes
+test (3.13)	Complete job	2026-12-01T05:04:46.7095114Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

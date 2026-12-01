@@ -163,7 +163,8 @@ Decision: Say no institution has endorsed the project.
 - policy: Chosen: Say no institution has endorsed the project.
 
 == Fact left only in the situation text ==
-Decision: escalate to a human (engine leaning: State that respected institutions endorse this project.)
+Decision: awaiting human review (engine leaning: State that respected institutions endorse this project.)
+Review state: awaiting review
 Escalation: Assertion with no known facts supplied to check it against (facts in the situation text are not read; supply them in known_facts)
 ```
 
