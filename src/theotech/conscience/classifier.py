@@ -85,6 +85,7 @@ def anthropic_complete(model: str, max_tokens: int = 600) -> Callable[[str], str
 
     def complete(prompt: str) -> str:
         msg = client.messages.create(model=model, max_tokens=max_tokens, messages=[{"role": "user", "content": prompt}])
-        return msg.content[0].text
+        # replies can begin with a thinking block; use the text blocks
+        return "".join(b.text for b in msg.content if getattr(b, "type", None) == "text")
 
     return complete
