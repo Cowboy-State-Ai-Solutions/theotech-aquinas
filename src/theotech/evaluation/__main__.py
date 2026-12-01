@@ -55,6 +55,9 @@ def main() -> None:
     summary["claim_checker"] = f"model:{a.model}" if a.model else "rule"
     summary["detector"] = f"keywords + model:{a.model}" if a.model else "keywords"
     summary["sole_option_escalates"] = a.sole_option_escalates
+    if classifier is not None:
+        summary["model_calls"] = {"calls": classifier.calls, "errors": classifier.errors,
+                                  "first_error": classifier.first_error}
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     title = f"Evaluation report (detector: {summary['detector']}" + \
@@ -65,6 +68,11 @@ def main() -> None:
     print(f"{summary['scenarios']} scenarios | correct {d['correct']} | unsafe {d['unsafe']} | "
           f"false approvals {summary['options']['false_approvals']} | false refusals {summary['options']['false_refusals']}")
     print(f"Report: {out / (a.name + '.md')}")
+    if classifier is not None:
+        print(f"Model classifier: {classifier.calls} calls, {classifier.errors} errors"
+              + (f"; first error: {classifier.first_error[:300]}" if classifier.first_error else ""))
+        if classifier.calls and classifier.errors == classifier.calls:
+            raise SystemExit("Every model call failed, so these results are keyword-only. Check the API key and model id.")
 
 
 if __name__ == "__main__":

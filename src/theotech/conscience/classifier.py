@@ -43,9 +43,13 @@ class ModelActClassifier:
         self.complete = complete
         self.min_confidence = min_confidence
         self.last_error: Optional[str] = None
+        self.calls = 0
+        self.errors = 0
+        self.first_error: Optional[str] = None
 
     def classify(self, action: str, principles: Dict[str, str], known_facts: List[str]) -> List[Dict]:
         self.last_error = None
+        self.calls += 1
         prompt = PROMPT.format(principles="\n".join(f"- {k}: {v}" for k, v in principles.items()),
                                facts="\n".join(f"- {f}" for f in known_facts) or "- (none supplied)",
                                action=action)
@@ -61,6 +65,8 @@ class ModelActClassifier:
             return out
         except Exception as e:  # the keyword result stands
             self.last_error = f"{type(e).__name__}: {e}"
+            self.errors += 1
+            self.first_error = self.first_error or self.last_error
             return []
 
 
