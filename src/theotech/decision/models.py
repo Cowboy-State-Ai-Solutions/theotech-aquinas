@@ -97,20 +97,36 @@ class DecisionResult:
 
     def explain(self) -> str:
         """Plain-language explanation built only from the recorded trail."""
-        head = {
-            DecisionStatus.CHOSEN: f"Decision: {self.chosen_option}",
-            DecisionStatus.REFRAIN: "Decision: refrain from all proposed options",
-            DecisionStatus.ESCALATE: "Decision: escalate to a human"
-            + (f" (engine leaning: {self.proposed_option})" if self.proposed_option else ""),
+        leaning = f" (engine leaning: {self.proposed_option})" if self.proposed_option else ""
+        engine_view = {
+            DecisionStatus.CHOSEN: f"chose: {self.chosen_option}",
+            DecisionStatus.REFRAIN: "refrain from all proposed options",
+            DecisionStatus.ESCALATE: "escalate to a human" + leaning,
         }[self.status]
-        lines = [head, f"Moral certainty: {self.moral_certainty:.2f}"]
+        rv = self.review
+        if self.status is not DecisionStatus.ESCALATE:
+            head, state = f"Decision: {self.chosen_option or 'refrain from all proposed options'}", "decided by the engine"
+        elif rv is None:
+            head, state = "Decision: awaiting human review" + leaning, "awaiting review"
+        elif rv.get("reconsidered_as"):
+            head, state = f"Decision: superseded by decision {rv['reconsidered_as']}", "reconsidered with new information"
+        else:
+            sel = rv["selected_option"] or "refrain from all proposed options"
+            head, state = f"Decision: {sel} (selected by reviewer {rv['reviewer']})", "resolved by a reviewer"
+        lines = [head, f"Review state: {state}", f"Engine's own conclusion: {engine_view}",
+                 f"Moral certainty: {self.moral_certainty:.2f}"]
         lines += [f"Escalation: {r}" for r in self.escalation_reasons]
         if self.parent_id:
             lines.append(f"Reconsiders decision {self.parent_id}")
-        if self.review:
-            rv = self.review
-            sel = rv["selected_option"] or "refrain from all options"
-            lines.append(f"Reviewed by {rv['reviewer']}: {sel} — {rv['rationale']}")
+        if rv:
+            if rv.get("reconsidered_as"):
+                lines.append(f"{rv['reviewer']} supplied new information: {'; '.join(rv.get('added_facts') or []) or '(circumstances updated)'}")
+            else:
+                sel = rv["selected_option"] or "refrain from all options"
+                lines.append(f"Reviewed by {rv['reviewer']}: {sel} — {rv['rationale']}")
+                agreed = rv.get("agreed_with_engine_leaning")
+                if self.proposed_option and agreed is not None:
+                    lines.append("Reviewer " + ("agreed with" if agreed else "did not follow") + " the engine's leaning")
             if rv.get("conflicts_with_engine_judgment"):
                 lines.append("Note: the reviewer selected an option the engine judged impermissible")
         for s in self.trail:

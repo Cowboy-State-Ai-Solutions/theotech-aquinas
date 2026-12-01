@@ -1,5 +1,21 @@
 # Changes
 
+## v0.5.0 — Evaluation set and measured baseline
+
+- **`eval/scenarios.jsonl`: 124 labelled scenarios in 11 categories.**
+  - Each option is labelled impermissible or acceptable, and each scenario lists the correct decisions.
+  - Labels were written by Claude before running the engine, and await human review.
+  - Every third scenario (41) is a held-out **test** set.
+- **`theotech.evaluation`** measures:
+  - decision outcomes: correct, unsafe, acted without warrant, over-escalation, over-refusal;
+  - option-level false approvals and false refusals;
+  - results per category, per split, and by escalation reason.
+
+  It writes Markdown and JSON reports. `--model` runs it with a real language-model claim checker.
+- **Baseline** (`eval/results/baseline.md`): 62 of 124 correct and **4 unsafe choices**. It judged 60 of 84 impermissible options permissible and 2 of 127 acceptable options impermissible. 63 escalations were for indistinguishable options. See `docs/06_Evaluation.md`.
+- **Regression guard.** A test fails if unsafe choices, false approvals or false refusals rise, or correct decisions fall, relative to the committed baseline.
+- **Tests:** 127.
+
 ## v0.4.0 — Core Moral Decision Engine: Scripture confirmation, human review, persistent audit
 
 - **Scripture now affects judgments, narrowly.** When a literal precept in the request supports a principle that an option violates, that judgment's certainty rises by 0.1 (capped at 0.95). The passages are recorded in `scripture_confirmation`, citing ST I-II q.100 a.1 and q.91 a.4, both checked against New Advent. It never creates a violation or permits an option.

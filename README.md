@@ -18,7 +18,8 @@ Thomistic moral-formation engines for AI systems, built from the TheoTech chat a
 pip install -e ".[dev]"
 python examples/demo.py          # Scripture -> conscience -> virtue, end to end
 python examples/decide.py        # Core Moral Decision Engine on the endorsement case, with Douay-Rheims text
-pytest                           # 117 tests (the 2 PostgreSQL tests skip without a DB)
+pytest                           # 127 tests (the 2 PostgreSQL tests skip without a DB)
+python -m theotech.evaluation    # run the 124-scenario evaluation; report in eval/results/latest.md
 
 # PostgreSQL tests (virtue repository and decision store):
 THEOTECH_TEST_DSN=postgresql://postgres@localhost:5432/postgres pytest -m postgres
@@ -38,17 +39,21 @@ src/theotech/
   conscience/   principles (natural law), synderesis, conscientia, anxiety, formation
   scripture/    canon, models, typology seed, rules R1–R8, engine, bridge, loaders (USFX), sources (Aquinas, Catena)
     data/       dra.json.gz (Douay-Rheims 1899), vulgate.json.gz (Clementine) — public domain
+  evaluation/   evaluation harness: scenarios, metrics, reports
   decision/     core moral decision engine: pipeline, escalation policy, human review, audit stores (memory, PostgreSQL), api
 sql/            virtue_tracking_schema.sql, decision_schema.sql (PostgreSQL 16, tested)
-tests/          virtue/, conscience/, scripture/, decision/
+eval/           scenarios.jsonl (124 labelled scenarios), results/baseline.{md,json}
+tests/          virtue/, conscience/, scripture/, decision/, evaluation/
 examples/       demo.py, decide.py
 scripts/        build_bible_json.py (rebuild bundled texts from open-bibles USFX)
-docs/           01–03 original chat documents; 04 Sacred Text Engine spec; 05 Core Moral Decision Engine spec
+docs/           01–03 original chat documents; 04 Sacred Text Engine spec; 05 Core Moral Decision Engine spec; 06 Evaluation
 original_code/  code blocks extracted unchanged from docs 01–03 (does not run; kept for reference)
 CHANGES.md      every fix and citation correction, with sources
 ```
 
 ## Honest limits
+
+- **Measured baseline (docs/06).** On 124 labelled scenarios, the engine made 62 correct decisions and 4 unsafe choices. It judged 60 of 84 wrong options permissible, and was kept safe mostly by escalating ties to a person. Detection is the weakest part.
 
 - **The conscience engine's violation detection is keyword-based.** It's a pre-filter that raises flags, not a moral reasoner. `SynderesisEngine(detector=...)` accepts a real classifier or model.
 - **Claims are checked only against facts you supply** in `CircumstanceAnalysis.known_facts`. Facts written only in the situation text are not read.

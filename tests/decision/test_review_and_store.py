@@ -61,7 +61,10 @@ async def test_resolve_a_tie(engine):
     d = await engine.resolve(d.id, "M. Reviewer", TOMORROW, "Client asked for Friday delivery")
     assert not d.awaiting_review and d.final_option == TOMORROW
     assert d.review["selected_permissibility"] == "permissible" and not d.review["conflicts_with_engine_judgment"]
-    assert "Reviewed by M. Reviewer: Send the report tomorrow" in d.explain()
+    text = d.explain()
+    assert "Reviewed by M. Reviewer: Send the report tomorrow" in text
+    assert text.startswith("Decision: Send the report tomorrow (selected by reviewer M. Reviewer)")
+    assert "Review state: resolved by a reviewer" in text and "Engine's own conclusion: escalate to a human" in text
     with pytest.raises(ValueError, match="already been resolved"):
         await engine.resolve(d.id, "M. Reviewer", TODAY, "changed my mind")
     d = await engine.record_outcome(d.id, TOMORROW, 0.8)
@@ -178,3 +181,18 @@ def test_review_api():
     assert esc["status"] == "escalate"
     r = c.post(f"/api/v1/decisions/{esc['id']}/reconsider", headers=lead, json={"known_facts": [FACT]})
     assert r.status_code == 201 and r.json()["status"] == "refrain" and r.json()["parent_id"] == esc["id"]
+
+
+async def test_explanation_heading_reflects_review_state(engine):
+    # Reported in external review: the heading still said "escalate" after a reviewer resolved the decision.
+    d = await engine.decide(DecisionRequest("a", "x", [TODAY, TOMORROW]))
+    assert d.explain().startswith("Decision: awaiting human review")
+    assert "Review state: awaiting review" in d.explain()
+    old = await engine.decide(DecisionRequest("a", f"{FACT} Describe it.", [FALSE]))
+    new = await engine.reconsider(old.id, "R", known_facts=[FACT])
+    old = await engine.store.get(old.id)
+    text = old.explain()
+    assert text.startswith(f"Decision: superseded by decision {new.id}")
+    assert "Review state: reconsidered with new information" in text and f"R supplied new information: {FACT}" in text
+    chosen = await engine.decide(DecisionRequest("a", "x", [HONEST], CircumstanceAnalysis(known_facts=[FACT])))
+    assert chosen.explain().startswith(f"Decision: {HONEST}") and "Review state: decided by the engine" in chosen.explain()
