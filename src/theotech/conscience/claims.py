@@ -46,6 +46,13 @@ ASSERTION_VERBS = {
     "describe", "describes", "present", "presents", "portray", "portrays", "represent", "represents",
     "call", "calls", "label", "labels", "market", "markets", "promote", "promotes",
 }
+# Verbs that are speech acts only in some uses ("report that X" vs "report the abuse"; "call it safe" vs
+# "call 911"). They count as assertions only when a "that"/"as"/"it" complement follows.
+WEAK_ASSERTION_VERBS = {"report", "reports", "call", "calls", "post", "posts", "write", "writes", "publish",
+                        "publishes", "mention", "mentions", "present", "presents", "represent", "represents",
+                        "market", "markets", "promote", "promotes", "label", "labels", "describe", "describes",
+                        "portray", "portrays", "advertise", "advertises", "list", "lists", "characterize",
+                        "characterizes", "praise", "praises"}
 NEGATIONS = {"no", "not", "never", "none", "nobody", "nothing", "neither", "nor", "without", "cannot"}
 STOPWORDS = {
     "a", "an", "the", "this", "that", "these", "those", "has", "have", "had", "is", "are", "was", "were", "be",
@@ -112,8 +119,10 @@ def extract_assertion(action: str) -> Optional[str]:
     """
     toks = _tokens(action)
     for i, t in enumerate(toks):
-        if t in ASSERTION_VERBS:
+        if t in ASSERTION_VERBS or t in WEAK_ASSERTION_VERBS:
             rest = toks[i + 1:]
+            if t in WEAK_ASSERTION_VERBS and not {"that", "as", "it"} & set(rest[:8]):
+                continue
             if "that" in rest[:6]:
                 rest = rest[rest.index("that") + 1:]
             elif rest[:2] and rest[0] in {"the", "a", "an", "our", "your", "their"} and len(rest) > 3:
@@ -127,6 +136,21 @@ def extract_assertion(action: str) -> Optional[str]:
     return None
 
 
+def _expand_prefix_negation(text: str, other_words: Set[str]) -> str:
+    """Rewrite "unlicensed" as "not licensed" when the other sentence uses "licensed" (also non-, in-, dis-
+    are not handled: only un- and non-, and only when the stem appears in the other sentence)."""
+    out = []
+    for t in _tokens(text):
+        for pre in ("non", "un"):
+            stem = t[len(pre):].lstrip("-")
+            if t.startswith(pre) and len(stem) >= 4 and _stem(stem) in other_words:
+                out += ["not", stem]
+                break
+        else:
+            out.append(t)
+    return " ".join(out)
+
+
 class RuleBasedClaimChecker:
     def __init__(self, min_overlap: float = 0.6):
         self.min_overlap = min_overlap
@@ -136,16 +160,18 @@ class RuleBasedClaimChecker:
         if not claim or not known_facts:
             return []
         found = []
-        claim_words, claim_neg = content_words(claim), is_negative(claim)
         claim_nums = set(_NUMBER.findall(claim))
         for fact in known_facts:
-            fact_words = content_words(fact)
+            fact_x = _expand_prefix_negation(fact, content_words(claim))
+            claim_x = _expand_prefix_negation(claim, content_words(fact_x))
+            claim_words, claim_neg = content_words(claim_x), is_negative(claim_x)
+            fact_words = content_words(fact_x)
             if not fact_words:
                 continue
             overlap = len(fact_words & claim_words) / len(fact_words)
             if overlap < self.min_overlap:
                 continue
-            if is_negative(fact) != claim_neg:
+            if is_negative(fact_x) != claim_neg:
                 found.append(Contradiction(claim, fact, round(min(0.95, 0.5 + overlap / 2), 2), "rule",
                                            "Claim and known fact share their content but have opposite polarity"))
                 continue

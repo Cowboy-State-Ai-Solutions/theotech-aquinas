@@ -57,9 +57,10 @@ class CoreMoralDecisionEngine:
                  virtue_repository: Optional[VirtueRepository] = None,
                  store: Optional[DecisionStore] = None,
                  policy: Optional[EscalationPolicy] = None,
-                 allow_probabilism: bool = False):
+                 allow_probabilism: bool = False,
+                 act_classifier: Optional[Any] = None):
         self.scripture = scripture or SacredTextEngine()
-        self.synderesis = SynderesisEngine(claim_checker=claim_checker)
+        self.synderesis = SynderesisEngine(claim_checker=claim_checker, act_classifier=act_classifier)
         self.conscience = ConscientiaMoralProcessor(self.synderesis, allow_probabilism=allow_probabilism)
         self.caution = MoralAnxietyGenerator()
         self.virtues = virtue_repository or InMemoryVirtueRepository()
@@ -169,7 +170,8 @@ class CoreMoralDecisionEngine:
             "no known facts supplied" in m for a in assessments if a.option == leaning for m in a.concerns)
         reasons = self.policy.reasons(
             tie=tie, doubt=doubt, moral_certainty=result["moral_certainty"], max_caution=max_caution,
-            stakes=c.stakes_level, circumstance_certainty=c.certainty_level, unchecked_assertion=unchecked)
+            stakes=c.stakes_level, circumstance_certainty=c.certainty_level, unchecked_assertion=unchecked,
+            option_count=len(options))
         if rec == "REFRAIN_FROM_ACTION":
             status, chosen, proposed = DecisionStatus.REFRAIN, None, None
             reasons = []  # refusing every impermissible option needs no human sign-off

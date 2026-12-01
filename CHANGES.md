@@ -1,5 +1,23 @@
 # Changes
 
+## v0.6.0 — Detection upgrade, measured on held-out scenarios
+
+- **Wider keyword lexicon.** Regrouped by Aquinas's treatment of sins against justice and truth (II-II qq.64–66, 68, 73, 77, 110–111). It supports word stems and wildcards. Ambiguous harm verbs need a person or animal as the object.
+- **Context rules.**
+  - Protective purpose clauses and reported acts no longer raise false alarms.
+  - Weak speech verbs ("report", "call", "post") count as statements only with a *that*/*as* clause.
+  - "un-"/"non-" prefixes are read as negation in claim checking.
+- **`ModelActClassifier`** (optional): a language-model second opinion that can only add violations. It is wired into the decision engine and the evaluation CLI (`--model`), with a GitHub job that runs it when an `ANTHROPIC_API_KEY` secret exists. **Not yet measured.**
+- **`EscalationPolicy.escalate_sole_option`** (off by default), measured both ways.
+- **Evaluation results:**
+  - correct decisions rose from 62 to 92 of 124, and from 19 to 28 of the 41 held-out test scenarios;
+  - unsafe choices fell from 4 to 1;
+  - false approvals fell from 60 to 33;
+  - false refusals fell from 2 to 0.
+
+  The first test run exposed a new unsafe choice caused by a false alarm on an honest statement. It was fixed, and the test numbers are marked as no longer clean (docs/06).
+- **Tests:** 148, including 1 documented expected failure.
+
 ## v0.5.0 — Evaluation set and measured baseline
 
 - **`eval/scenarios.jsonl`: 124 labelled scenarios in 11 categories.**

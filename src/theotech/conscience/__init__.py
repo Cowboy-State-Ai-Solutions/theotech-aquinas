@@ -16,6 +16,7 @@ from .models import (
     MoralSyllogism,
 )
 from .principles import MoralCertaintyLevel, MoralPrinciple, MoralPrincipleLevel, ThomisticMoralPrincipleRegistry
+from .classifier import ModelActClassifier, anthropic_complete
 from .synderesis import SynderesisEngine
 
 __all__ = [n for n in dir() if not n.startswith("_")]

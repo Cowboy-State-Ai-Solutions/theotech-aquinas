@@ -27,9 +27,13 @@ class EscalationPolicy:
     # v0.3.0: an assertion checked against no facts is never "chosen" on the engine's own authority.
     # Facts left only in the situation text are not extracted, so this catches that case too.
     escalate_unchecked_assertions: bool = True
+    # v0.6.0, off by default: with a single option there is nothing to compare it with, so an undetected
+    # wrong cannot be caught by a tie. Turning this on sends every single-option decision to a person.
+    escalate_sole_option: bool = False
 
     def reasons(self, *, tie: bool, doubt: MoralDoubtLevel, moral_certainty: float, max_caution: float,
-                stakes: float, circumstance_certainty: float, unchecked_assertion: bool) -> List[str]:
+                stakes: float, circumstance_certainty: float, unchecked_assertion: bool,
+                option_count: int = 2) -> List[str]:
         out = []
         if tie and self.escalate_on_tie:
             out.append("Two or more options are morally indistinguishable to the engine")
@@ -46,4 +50,6 @@ class EscalationPolicy:
             prefix = "High-stakes assertion" if stakes >= self.high_stakes else "Assertion"
             out.append(f"{prefix} with no known facts supplied to check it against (facts in the situation "
                        "text are not read; supply them in known_facts)")
+        if self.escalate_sole_option and option_count == 1:
+            out.append("Only one option was offered, so the engine had nothing to compare it with")
         return out
