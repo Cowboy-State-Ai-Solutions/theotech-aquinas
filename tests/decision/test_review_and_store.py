@@ -156,6 +156,10 @@ async def test_postgres_decision_store(pg_pool):
     new = await eng.reconsider(chosen.id, "R", known_facts=["The board approved the budget."])
     assert (await store.get(new.id)).parent_id == chosen.id
     assert len(await store.history(tie.id)) == 2  # decided, then resolved
+    mine = {tie.id, chosen.id, new.id}  # the database may hold rows from earlier runs
+    reviewed = [d.id for d in await store.list_all(reviewed=True, limit=1000) if d.id in mine]
+    assert reviewed == [tie.id, chosen.id]  # newest first
+    assert all(d.review is None for d in await store.list_all(reviewed=False, limit=1000))
     async with pg_pool.acquire() as conn:
         with pytest.raises(Exception, match="append-only"):
             await conn.execute("DELETE FROM moral_decision_history")

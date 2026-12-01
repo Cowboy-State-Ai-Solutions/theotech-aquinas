@@ -1,5 +1,27 @@
 # Changes
 
+## v0.7.0 — Reviewer page, ready for Replit
+
+- **Reviewer web page**, served at `/` by the decision API. It shows:
+  - what the engine concluded, including its leaning and every escalation reason;
+  - the facts supplied and the statements left unchecked;
+  - each option with its judgment, evidence and sources;
+  - the reasoning trail.
+
+  Reviewers can resolve a decision (choose an option or refrain, with a reason) or reconsider it with new facts. Status comes from the review state, the review shows whether the reviewer agreed with the engine, and replacement decisions are linked both ways. It works at phone width.
+- **Review endpoints.**
+  - `GET /api/v1/me`;
+  - a cross-agent `GET /api/v1/review/queue`, which agents cannot reach;
+  - `GET /api/v1/review/history`;
+  - reviewers can open any agent's decision.
+- **Stores** gain `list_all` (in-memory and PostgreSQL).
+- **`theotech.webapp`**: the hosted app, configured from environment variables.
+  - Reviewer and agent keys must be at least 16 characters.
+  - PostgreSQL is used when `DATABASE_URL` is set, otherwise a replayed JSON-lines journal.
+  - The model checker is switched on when `ANTHROPIC_API_KEY` is set.
+- **Replit-ready:** `.replit` and a `web` extra (uvicorn, asyncpg, anthropic). The guide is `docs/07_Reviewer_Page.md`.
+- **Tests:** 152 (+1 documented expected failure).
+
 ## v0.6.1 — Model classifier measured
 
 - **The language-model classifier, measured.** Run with `claude-sonnet-5-5` on GitHub, keywords plus model scored **124/124 correct with 0 unsafe choices**, against 94/124 and 1 unsafe for keywords alone. The 2 remaining false approvals are facts given only in situation text, and both were correctly escalated. The report is in `eval/results/model_claude-sonnet-5-5.md`. Read the caveats in docs/06: the labels and the model are both Claude, and the combined test split is not clean.
