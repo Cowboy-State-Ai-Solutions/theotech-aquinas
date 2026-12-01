@@ -62,6 +62,8 @@ class DecisionStore(Protocol):
     async def get(self, decision_id: str) -> Optional[DecisionResult]: ...
     async def list_for_agent(self, agent_id: str, status: Optional[DecisionStatus] = None,
                              awaiting_review: Optional[bool] = None) -> List[DecisionResult]: ...
+    async def list_all(self, status: Optional[DecisionStatus] = None, awaiting_review: Optional[bool] = None,
+                       reviewed: Optional[bool] = None, limit: int = 200) -> List[DecisionResult]: ...
 
 
 def _matches(r: DecisionResult, status: Optional[DecisionStatus], awaiting_review: Optional[bool]) -> bool:
@@ -88,6 +90,13 @@ class InMemoryDecisionStore:
         return sorted((r for r in self._items.values()
                        if r.request.agent_id == agent_id and _matches(r, status, awaiting_review)),
                       key=lambda r: r.created_at)
+
+    async def list_all(self, status: Optional[DecisionStatus] = None, awaiting_review: Optional[bool] = None,
+                       reviewed: Optional[bool] = None, limit: int = 200) -> List[DecisionResult]:
+        """All agents' decisions, newest first (for reviewers)."""
+        items = [r for r in self._items.values() if _matches(r, status, awaiting_review)
+                 and (reviewed is None or (r.review is not None) == reviewed)]
+        return sorted(items, key=lambda r: r.created_at, reverse=True)[:limit]
 
     @classmethod
     def replay(cls, journal_path: Union[str, Path]) -> "InMemoryDecisionStore":
@@ -139,6 +148,24 @@ class PostgresDecisionStore:
         async with self.pool.acquire() as conn:
             rows = await conn.fetch(f"SELECT document FROM moral_decisions WHERE {' AND '.join(conds)} "
                                     "ORDER BY created_at", *params)
+        return [decision_from_dict(json.loads(r["document"])) for r in rows]
+
+    async def list_all(self, status: Optional[DecisionStatus] = None, awaiting_review: Optional[bool] = None,
+                       reviewed: Optional[bool] = None, limit: int = 200) -> List[DecisionResult]:
+        conds, params = ["TRUE"], []
+        if status is not None:
+            params.append(status.value)
+            conds.append(f"status = ${len(params)}")
+        if awaiting_review is not None:
+            params.append(awaiting_review)
+            conds.append(f"awaiting_review = ${len(params)}")
+        if reviewed is not None:
+            # "review" is stored as a JSON object once reviewed, otherwise as JSON null
+            conds.append("COALESCE(jsonb_typeof(document->'review'), 'null') " + ("= 'object'" if reviewed else "= 'null'"))
+        params.append(max(1, min(int(limit), 1000)))
+        async with self.pool.acquire() as conn:
+            rows = await conn.fetch(f"SELECT document FROM moral_decisions WHERE {' AND '.join(conds)} "
+                                    f"ORDER BY created_at DESC LIMIT ${len(params)}", *params)
         return [decision_from_dict(json.loads(r["document"])) for r in rows]
 
     async def history(self, decision_id: str) -> List[Dict[str, Any]]:

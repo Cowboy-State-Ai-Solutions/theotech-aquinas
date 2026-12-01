@@ -1,0 +1,15 @@
+# Replit configuration for the TheoTech reviewer page.
+# Secrets to add in Replit (Tools -> Secrets): THEOTECH_REVIEWERS (required), THEOTECH_AGENTS,
+# ANTHROPIC_API_KEY, THEOTECH_MODEL. Add a PostgreSQL database so DATABASE_URL is set; without it,
+# decisions are kept in a local file that a published (autoscale) app does not keep.
+modules = ["python-3.12", "postgresql-16"]
+run = "pip install -q -e '.[web]' && python -m theotech.webapp"
+
+[deployment]
+build = ["sh", "-c", "pip install -q -e '.[web]'"]
+run = ["sh", "-c", "python -m theotech.webapp"]
+deploymentTarget = "autoscale"
+
+[[ports]]
+localPort = 8000
+externalPort = 80

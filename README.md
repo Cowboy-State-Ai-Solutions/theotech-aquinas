@@ -18,8 +18,9 @@ Thomistic moral-formation engines for AI systems, built from the TheoTech chat a
 pip install -e ".[dev]"
 python examples/demo.py          # Scripture -> conscience -> virtue, end to end
 python examples/decide.py        # Core Moral Decision Engine on the endorsement case, with Douay-Rheims text
-pytest                           # 148 tests (the 2 PostgreSQL tests skip without a DB)
+pytest                           # 153 tests (the 2 PostgreSQL tests skip without a DB)
 python -m theotech.evaluation    # run the 124-scenario evaluation; report in eval/results/latest.md
+THEOTECH_REVIEWERS="Your Name=<long key>" python -m theotech.webapp   # reviewer page on :8000 (docs/07)
 
 # PostgreSQL tests (virtue repository and decision store):
 THEOTECH_TEST_DSN=postgresql://postgres@localhost:5432/postgres pytest -m postgres
@@ -46,7 +47,7 @@ eval/           scenarios.jsonl (124 labelled scenarios), results/baseline.{md,j
 tests/          virtue/, conscience/, scripture/, decision/, evaluation/
 examples/       demo.py, decide.py
 scripts/        build_bible_json.py (rebuild bundled texts from open-bibles USFX)
-docs/           01–03 original chat documents; 04 Sacred Text Engine spec; 05 Core Moral Decision Engine spec; 06 Evaluation
+docs/           01–03 original chat documents; 04 Sacred Text Engine spec; 05 Core Moral Decision Engine spec; 06 Evaluation; 07 Reviewer page and Replit
 original_code/  code blocks extracted unchanged from docs 01–03 (does not run; kept for reference)
 CHANGES.md      every fix and citation correction, with sources
 ```
