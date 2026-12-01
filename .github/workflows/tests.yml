@@ -57,7 +57,9 @@ jobs:
         run: pip install -e ".[model]"
       - if: steps.key.outputs.present == 'true'
         name: Evaluate with model detector
-        run: python -m theotech.evaluation --model "$MODEL" --name model
+        run: |
+          python -m theotech.evaluation --model "$MODEL" --name model
+          echo "===== REPORT ====="; cat eval/results/model.md
       - if: steps.key.outputs.present == 'true'
         uses: actions/upload-artifact@v6
         with:

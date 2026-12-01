@@ -55,7 +55,8 @@ class ModelActClassifier:
                                action=action)
         try:
             raw = self.complete(prompt)
-            data = json.loads(raw[raw.find("{"): raw.rfind("}") + 1])
+            # take the first complete JSON object; models sometimes add text or a second object after it
+            data, _ = json.JSONDecoder().raw_decode(raw[raw.find("{"):])
             out = []
             for v in data.get("violations", []):
                 pid, conf = v.get("principle_id"), float(v.get("confidence", 0.7))
