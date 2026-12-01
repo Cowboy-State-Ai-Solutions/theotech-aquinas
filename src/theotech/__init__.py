@@ -7,4 +7,4 @@ conscience  Moral Anxiety System - synderesis / conscientia (component B)
 scripture   Sacred Text Engine - four senses of Scripture (component C)
 """
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
