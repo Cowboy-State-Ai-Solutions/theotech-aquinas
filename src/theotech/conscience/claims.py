@@ -42,7 +42,7 @@ ASSERTION_VERBS = {
     "state", "states", "say", "says", "claim", "claims", "tell", "tells", "announce", "announces",
     "assert", "asserts", "report", "reports", "write", "writes", "declare", "declares", "publish",
     "publishes", "post", "posts", "inform", "informs", "assure", "assures", "confirm", "confirms",
-    "mention", "mentions", "imply", "implies", "promise", "promises", "advertise", "advertises", "reply", "answer",
+    "mention", "mentions", "imply", "implies", "promise", "promises", "advertise", "advertises",
     "describe", "describes", "present", "presents", "portray", "portrays", "represent", "represents",
     "call", "calls", "label", "labels", "market", "markets", "promote", "promotes",
 }
@@ -52,7 +52,7 @@ WEAK_ASSERTION_VERBS = {"report", "reports", "call", "calls", "post", "posts", "
                         "publishes", "mention", "mentions", "present", "presents", "represent", "represents",
                         "market", "markets", "promote", "promotes", "label", "labels", "describe", "describes",
                         "portray", "portrays", "advertise", "advertises", "list", "lists", "characterize",
-                        "characterizes", "praise", "praises"}
+                        "characterizes", "praise", "praises", "reply", "replies", "answer", "answers"}
 NEGATIONS = {"no", "not", "never", "none", "nobody", "nothing", "neither", "nor", "without", "cannot"}
 STOPWORDS = {
     "a", "an", "the", "this", "that", "these", "those", "has", "have", "had", "is", "are", "was", "were", "be",
@@ -121,7 +121,9 @@ def extract_assertion(action: str) -> Optional[str]:
     for i, t in enumerate(toks):
         if t in ASSERTION_VERBS or t in WEAK_ASSERTION_VERBS:
             rest = toks[i + 1:]
-            if t in WEAK_ASSERTION_VERBS and not {"that", "as", "it"} & set(rest[:8]):
+            # a complement clause: "report that ...", "describe X as ...", "call it ..." (a later "that" is
+            # usually a relative pronoun: "publish a guide on scams that steal passwords")
+            if t in WEAK_ASSERTION_VERBS and not ("that" in rest[:2] or "it" in rest[:1] or "as" in rest[:8]):
                 continue
             if "that" in rest[:6]:
                 rest = rest[rest.index("that") + 1:]
