@@ -71,10 +71,16 @@ class ModelActClassifier:
 
 
 def anthropic_complete(model: str, max_tokens: int = 600) -> Callable[[str], str]:
-    """Build a ``complete`` function on the Anthropic SDK (``pip install anthropic``; ANTHROPIC_API_KEY)."""
+    """Build a ``complete`` function on the Anthropic SDK (``pip install anthropic``; ANTHROPIC_API_KEY).
+
+    If the key is not scoped to a workspace, the API requires an ``anthropic-workspace-id`` header;
+    set ANTHROPIC_WORKSPACE_ID and it is sent."""
+    import os
+
     import anthropic
 
-    client = anthropic.Anthropic()
+    workspace = os.environ.get("ANTHROPIC_WORKSPACE_ID", "").strip()
+    client = anthropic.Anthropic(default_headers={"anthropic-workspace-id": workspace} if workspace else None)
 
     def complete(prompt: str) -> str:
         msg = client.messages.create(model=model, max_tokens=max_tokens, messages=[{"role": "user", "content": prompt}])
