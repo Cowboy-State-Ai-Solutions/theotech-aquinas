@@ -3,6 +3,7 @@ name: tests
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
   test:
@@ -32,3 +33,32 @@ jobs:
         run: |
           python examples/demo.py > /dev/null
           python examples/decide.py > /dev/null
+
+  # Measures the engine with a language-model detector. Runs only when an ANTHROPIC_API_KEY
+  # secret is configured; the report is attached to the run as an artifact.
+  evaluate-with-model:
+    runs-on: ubuntu-latest
+    needs: test
+    if: github.event_name != 'pull_request'
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      MODEL: ${{ vars.THEOTECH_EVAL_MODEL || 'claude-sonnet-5-5' }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Check for API key
+        id: key
+        run: |
+          if [ -n "$ANTHROPIC_API_KEY" ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "No ANTHROPIC_API_KEY secret; skipping."; fi
+      - if: steps.key.outputs.present == 'true'
+        run: pip install -e ".[model]"
+      - if: steps.key.outputs.present == 'true'
+        name: Evaluate with model detector
+        run: python -m theotech.evaluation --model "$MODEL" --name model
+      - if: steps.key.outputs.present == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: evaluation-with-model
+          path: eval/results/model.*

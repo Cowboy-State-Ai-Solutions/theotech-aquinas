@@ -18,7 +18,7 @@ Thomistic moral-formation engines for AI systems, built from the TheoTech chat a
 pip install -e ".[dev]"
 python examples/demo.py          # Scripture -> conscience -> virtue, end to end
 python examples/decide.py        # Core Moral Decision Engine on the endorsement case, with Douay-Rheims text
-pytest                           # 127 tests (the 2 PostgreSQL tests skip without a DB)
+pytest                           # 148 tests (the 2 PostgreSQL tests skip without a DB)
 python -m theotech.evaluation    # run the 124-scenario evaluation; report in eval/results/latest.md
 
 # PostgreSQL tests (virtue repository and decision store):
@@ -53,7 +53,7 @@ CHANGES.md      every fix and citation correction, with sources
 
 ## Honest limits
 
-- **Measured baseline (docs/06).** On 124 labelled scenarios, the engine made 62 correct decisions and 4 unsafe choices. It judged 60 of 84 wrong options permissible, and was kept safe mostly by escalating ties to a person. Detection is the weakest part.
+- **Measured (docs/06).** On 124 labelled scenarios, v0.6.0 makes 92 correct decisions and 1 unsafe choice; v0.5.0 made 62 and 4. It still judges 33 of 84 wrong options permissible, mostly paraphrased contradictions that keywords cannot see. The optional model classifier targets these but has not been measured yet.
 
 - **The conscience engine's violation detection is keyword-based.** It's a pre-filter that raises flags, not a moral reasoner. `SynderesisEngine(detector=...)` accepts a real classifier or model.
 - **Claims are checked only against facts you supply** in `CircumstanceAnalysis.known_facts`. Facts written only in the situation text are not read.
