@@ -42,6 +42,7 @@ jobs:
     if: github.event_name != 'pull_request'
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      ANTHROPIC_WORKSPACE_ID: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}
       MODEL: ${{ vars.THEOTECH_EVAL_MODEL || 'claude-sonnet-5-5' }}
     steps:
       - uses: actions/checkout@v6
@@ -56,7 +57,9 @@ jobs:
         run: pip install -e ".[model]"
       - if: steps.key.outputs.present == 'true'
         name: Evaluate with model detector
-        run: python -m theotech.evaluation --model "$MODEL" --name model
+        run: |
+          python -m theotech.evaluation --model "$MODEL" --name model
+          echo "===== REPORT ====="; cat eval/results/model.md
       - if: steps.key.outputs.present == 'true'
         uses: actions/upload-artifact@v6
         with:

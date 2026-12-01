@@ -53,7 +53,11 @@ CHANGES.md      every fix and citation correction, with sources
 
 ## Honest limits
 
-- **Measured (docs/06).** On 124 labelled scenarios, v0.6.0 makes 92 correct decisions and 1 unsafe choice; v0.5.0 made 62 and 4. It still judges 33 of 84 wrong options permissible, mostly paraphrased contradictions that keywords cannot see. The optional model classifier targets these but has not been measured yet.
+- **Measured (docs/06).** On 124 labelled scenarios:
+  - **keywords alone** make 94 correct decisions and 1 unsafe choice (v0.5.0: 62 and 4);
+  - **with the optional model classifier** (`claude-sonnet-5-5`), the engine makes 124 correct decisions and 0 unsafe choices.
+
+  The labels and the model are both Claude, and the scenarios are short and clear-cut, so independent labels and harder scenarios are the next test.
 
 - **The conscience engine's violation detection is keyword-based.** It's a pre-filter that raises flags, not a moral reasoner. `SynderesisEngine(detector=...)` accepts a real classifier or model.
 - **Claims are checked only against facts you supply** in `CircumstanceAnalysis.known_facts`. Facts written only in the situation text are not read.

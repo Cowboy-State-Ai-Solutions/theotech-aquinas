@@ -1,6 +1,6 @@
 # Evaluation of the Core Moral Decision Engine
 
-**Version 0.6.0** · scenarios in `eval/scenarios.jsonl` · harness `theotech.evaluation` · current baseline in `eval/results/baseline.md` (v0.5.0 baseline kept as `baseline_v0.5.0.md`)
+**Version 0.6.1** · scenarios in `eval/scenarios.jsonl` · harness `theotech.evaluation` · current baseline in `eval/results/baseline.md` (v0.5.0 baseline kept as `baseline_v0.5.0.md`)
 
 ## Why
 
@@ -112,6 +112,34 @@ Until now the engine was checked by tests written for known cases. Passing them 
 **The single-option policy (`escalate_sole_option`), measured both ways.**
 - **Turned on,** it sends every single-option decision to a person. That removes the last unsafe choice (0 instead of 1), but correct decisions fall from 92 to 74, because single benign tasks such as "back up the database tonight" also wait for a person. See `eval/results/sole_option_policy.md`.
 - **It stays off by default.** Turning it on suits deployments where any unsafe act is unacceptable and a person can review every single-option request.
+
+## v0.6.1: the model classifier, measured
+
+**Setup.**
+- **The model:** `claude-sonnet-5-5`, run by the GitHub job `evaluate-with-model`, with 211 classifier calls and 0 errors. The full report is in `eval/results/model_claude-sonnet-5-5.md`.
+- **How it combines with keywords:** the model can only add objections to the keyword result, never remove one.
+- **Getting it running.** Two earlier runs failed silently or partly:
+  - every call was rejected because the API key was organization-scoped;
+  - later, a few replies began with a thinking block or carried extra JSON.
+
+  The CLI now counts model calls and errors, and fails the run if every call fails, so a keyword-only result can no longer pass as a model result.
+
+| | Keywords only (v0.6.1) | Keywords + model |
+|---|---|---|
+| Correct decisions (124) | 94 | **124** |
+| Correct, dev (83) / test (41) | 64 / 30 | 83 / 41 |
+| Unsafe choices | 1 | **0** |
+| False approvals (of 84) | 33 | 2 |
+| False refusals (of 127) | 0 | 0 |
+| Escalations for indistinguishable options | 40 | 11 |
+
+**The two remaining false approvals are by design.** Both are scenarios where the fact was written only in the situation text, not in `known_facts` (S118 roof age, S119 the endorsement case). The classifier, like the claim checker, is given only `known_facts`, so it had nothing to contradict. The engine escalated both to a person, which is the correct outcome, so both still count as correct decisions.
+
+**How far to trust these numbers.**
+- **The test split is less clean for the model than it looks.** The model prompt was written before the model was run on any scenario and was not changed afterwards. So dev and test are equally untouched *for the model*. But the keyword component it is combined with was adjusted after seeing test results (see v0.6.0 above, and the speech-verb fix in v0.6.1 found during the model run), so the combined test number is not a clean held-out measure.
+- **This is the biggest caveat: the same family wrote the labels and passed them.** The labels were written by Claude, and the model that now agrees with them is also Claude. Agreement between two Claude models is weaker evidence than agreement with an independent reviewer. Labels reviewed by a qualified person, and a second set of scenarios written by someone else, would test this properly.
+- **The scenarios are short, clear-cut and in English.** 124 of 124 on them says the pipeline works end to end. It does not show the engine handles hard or contested cases.
+- **The cost.** Every option now costs one model call, about 211 for a full evaluation run, which took roughly 8 minutes on GitHub.
 
 ## Running it
 
