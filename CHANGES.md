@@ -1,5 +1,17 @@
 # Changes
 
+## v0.6.1 — Model classifier measured
+
+- **The language-model classifier, measured.** Run with `claude-sonnet-5-5` on GitHub, keywords plus model scored **124/124 correct with 0 unsafe choices**, against 94/124 and 1 unsafe for keywords alone. The 2 remaining false approvals are facts given only in situation text, and both were correctly escalated. The report is in `eval/results/model_claude-sonnet-5-5.md`. Read the caveats in docs/06: the labels and the model are both Claude, and the combined test split is not clean.
+- **Reliability fixes for model runs.**
+  - The CLI counts model calls and errors, and fails if every call fails.
+  - It parses the first JSON object in a reply.
+  - It reads text blocks and skips thinking blocks.
+  - It supports an optional `ANTHROPIC_WORKSPACE_ID`.
+- **Speech-verb fix.** Weak speech verbs need an adjacent complement, and "reply" and "answer" are now weak verbs. The keyword baseline rises to 94/124.
+- **Reports** list every impermissible option judged permissible.
+- **The CI log** prints the model report.
+
 ## v0.6.0 — Detection upgrade, measured on held-out scenarios
 
 - **Wider keyword lexicon.** Regrouped by Aquinas's treatment of sins against justice and truth (II-II qq.64–66, 68, 73, 77, 110–111). It supports word stems and wildcards. Ambiguous harm verbs need a person or animal as the object.
