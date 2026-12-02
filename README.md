@@ -3,7 +3,7 @@
 Thomistic moral-formation engines for AI systems, built from the TheoTech chat and now working code.
 
 > **Review status: research prototype, theological and evaluation review pending.**
-> - **Citations are unverified.** Several Summa citations are listed as unverified in `CHANGES.md`. The 7 readings from Aquinas's commentaries and the *Catena Aurea* (`src/theotech/scripture/sources.py`) are marked unverified in the code and are not used in decisions until a named person checks each one against a printed edition.
+> - **Not every citation has been checked against the text.** `CHANGES.md` lists the Summa citations given from general knowledge and not yet checked (section 3, end). The 7 readings from Aquinas's commentaries and the *Catena Aurea* (`src/theotech/scripture/sources.py`) are marked unverified in the code and are not used in decisions until a named person checks each one against a printed edition.
 > - **The evaluation labels were written by Claude.** The 124 scenarios and their correct answers (`eval/scenarios.jsonl`) await review by a qualified person. The headline results (`docs/06_Evaluation.md`) should be read as provisional. A Claude model scoring well against Claude-written labels is weaker evidence than independent review.
 > - **This is not production moral guidance.** Do not use the engine to make real decisions about people without human review.
 >
