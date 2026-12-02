@@ -2,6 +2,13 @@
 
 Thomistic moral-formation engines for AI systems, built from the TheoTech chat and now working code.
 
+> **Review status: research prototype, theological and evaluation review pending.**
+> - **Not every citation has been checked against the text.** `CHANGES.md` lists the Summa citations given from general knowledge and not yet checked (section 3, end). The 7 readings from Aquinas's commentaries and the *Catena Aurea* (`src/theotech/scripture/sources.py`) are marked unverified in the code and are not used in decisions until a named person checks each one against a printed edition.
+> - **The evaluation labels were written by Claude.** The 124 scenarios and their correct answers (`eval/scenarios.jsonl`) await review by a qualified person. The headline results (`docs/06_Evaluation.md`) should be read as provisional. A Claude model scoring well against Claude-written labels is weaker evidence than independent review.
+> - **This is not production moral guidance.** Do not use the engine to make real decisions about people without human review.
+>
+> Corrections from theologians and reviewers are welcome; please open an issue.
+
 | Component | Package | Spec | Status |
 |---|---|---|---|
 | A. Virtue Tracking Engine | `theotech.virtue` | `docs/02_…` (original) | ✅ fixed, tested (incl. PostgreSQL) |
@@ -71,3 +78,7 @@ CHANGES.md      every fix and citation correction, with sources
 - **The Sacred Text Engine has 18 curated passages, plus 7 readings from Aquinas and the *Catena Aurea*.** Those 7 are opt-in and *unverified* until a person checks each against a printed edition (`verify_source_reading`). The bundled texts use Vulgate numbering; the engine never guesses a modern-to-Vulgate mapping.
 - **Scripture's effect on decisions is deliberately small.** A literal precept raises the certainty of a matching violation judgment. It never creates a violation or permits an option.
 - **A Thomist should review the citations before publication.** `CHANGES.md` lists which were checked against the text and which were not.
+
+## License
+
+Apache License 2.0. See `LICENSE` and `NOTICE`. The bundled Douay-Rheims and Clementine Vulgate texts are public domain.
